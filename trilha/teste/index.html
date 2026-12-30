@@ -19,6 +19,6 @@
 </style></head><body><div id="t"></div>
 <script type="module">
 /* na prévia, o contato fica neste aparelho e aparece em Minhas pessoas; no site, vai para a função catalogo_contato do banco */
-import { teste } from '../teste.js?v=5e33ba4d'; const as = new URLSearchParams(location.search).get('a') || 'detox', dados = await (await fetch('../trilhas.json?v=5e33ba4d')).json();
+import { teste } from '../teste.js?v=d032c3f2'; const as = new URLSearchParams(location.search).get('a') || 'detox', dados = await (await fetch('../trilhas.json?v=d032c3f2')).json();
 teste(document.getElementById('t'), { as: dados[as] ? as : 'detox', nome: 'Ana', zap: '', catalogo: 'https://kaiabishop.com.br/lucas', KI: '../img/', dados, deixa: async d => { let L = []; try { L = JSON.parse(localStorage.getItem('previa_contatos') || '[]') } catch (e) { } localStorage.setItem('previa_contatos', JSON.stringify([{ id: 'c' + Date.now(), est: 'novo', em: new Date().toISOString(), ...d }, ...L.filter(x => x.w !== d.w || !d.w)])) } });
 </script></body></html>
