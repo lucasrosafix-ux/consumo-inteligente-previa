@@ -1,0 +1,184 @@
+{
+  "_sobre": "Conteúdo das trilhas de aprender (Detox e Desparasitação) e do teste de 1 minuto do catálogo virtual. Pedido do Lucas, 30/12/2026. Trilha nova = um bloco novo aqui, sem mexer em código. Quem lê: portal/aprende.js (no Portal) e portal/teste.js (o que o cliente vê). REGRAS (o teste testes/test_trilhas.py confere): só fatos do rótulo, da ficha ou do guia da semana (detox.js); nada de cura, tratamento, prevenção de doença ou promessa de ganho; medidas ficam no rótulo e no grupo; com o cliente, diga rotina, não detox; produto da AntiPar e da Micrantha nunca ligado a parasita, verme ou intestino; prata coloidal fica fora. Tipos de passo: short, cartas, quiz, semana, pode, fala, resposta, manda, prova, fim. {nome} = quem mandou; {teste} = link do teste com o nome dela; {preco:k} = preço de agora do produto k (data.js).",
+  "detox": {
+    "n": "Detox Funcional", "curto": "Detox", "cliente": "rotina de 7 dias", "sub": "A rotina de 7 dias da Kaiabí", "premio": "garrafa", "premioNome": "a garrafinha do Detox", "selo": "Sei explicar o Detox",
+    "etapas": [["Entender", "c-casa"], ["A semana", "c-parque"], ["Contar para alguém", "c-rua"]],
+    "passos": [
+      { "e": 0, "k": "short", "n": "O básico vem primeiro", "v": "2026-12-20/claude/24db0ef6-nac-rotina-basico.mp4", "seg": 50, "live": "yt-_nncSETyucc",
+        "q": [{ "p": "O que vem antes de qualquer suplemento?", "o": ["Comida de verdade e água", "Treino pesado todo dia", "Dormir menos para render mais"], "c": 0, "x": "Suplemento complementa. A base é o prato e a água." }] },
+      { "e": 0, "k": "cartas", "n": "O que vem na caixa", "t": "Três produtos, uma caixa", "s": "Toque em cada um.",
+        "itens": [
+          { "img": "p-dextro.webp", "n": "DextroMalic", "s": "Fibra em pó com ácido málico", "x": "Vai na água do dia, de segunda a sábado. A fibra se chama polidextrose." },
+          { "img": "p-lithopo.webp", "n": "LithoCaps em Pó", "s": "Cálcio de uma alga do mar", "x": "A alga é a Lithothamnium. O cálcio contribui para a manutenção de ossos e dentes." },
+          { "img": "p-sal.webp", "n": "Sal Amargo", "s": "Sulfato de magnésio", "x": "O sal de Epsom que a vovó conhecia. Entra só no fechamento, no fim de semana." }
+        ] },
+      { "e": 0, "k": "quiz", "n": "Pergunta rápida",
+        "q": [
+          { "p": "O DextroMalic é o quê?", "o": ["Uma fibra em pó para misturar na água", "Um chá para tomar à noite", "Uma cápsula de cálcio"], "c": 0, "x": "É polidextrose, uma fibra, com ácido málico." },
+          { "p": "De onde vem o cálcio do LithoCaps?", "o": ["Do leite", "De uma alga do mar", "De uma pedra moída"], "c": 1, "x": "Da alga Lithothamnium, que junta minerais do mar." }
+        ] },
+      { "e": 1, "k": "semana", "n": "Dia por dia", "t": "De segunda a domingo", "s": "Arraste para ver cada dia.",
+        "itens": [
+          { "img": "dx/d1.webp", "d": "Segunda", "n": "Começa a semana", "x": "DextroMalic na água, aos poucos, longe das refeições. LithoCaps ao longo do dia.", "r": "Suco de couve, maçã, limão e gengibre" },
+          { "img": "dx/d2.webp", "d": "Terça", "n": "Pega o ritmo", "x": "A mesma água preparada. No prato, metade de verduras e legumes.", "r": "Suco de maçã, limão e linhaça dourada" },
+          { "img": "dx/d3.webp", "d": "Quarta", "n": "Metade da semana", "x": "Água preparada e comida de verdade: raízes, lentilha, grão-de-bico.", "r": "Suco de abacaxi, limão e hortelã" },
+          { "img": "dx/d4.webp", "d": "Quinta", "n": "Segue firme", "x": "Mais verdura e menos industrializado. A água continua.", "r": "Suco de maçã, pepino, hortelã e limão" },
+          { "img": "dx/d5.webp", "d": "Sexta", "n": "Quase lá", "x": "Último dia inteiro da água preparada. Separe laranja e limão para amanhã.", "r": "Suco de cenoura, açafrão, maçã e limão" },
+          { "img": "dx/d6.webp", "d": "Sábado", "n": "O fechamento", "x": "A água preparada termina até o meio-dia, com almoço leve. À noite entra o Sal Amargo, com o grupo passando o passo a passo.", "r": "Suco de frutas vermelhas, cenoura, couve e limão" },
+          { "img": "dx/d7.webp", "d": "Domingo", "n": "Pronto!", "x": "De manhã, o último passo, junto com o grupo. Depois, frutas e um almoço leve.", "r": "Frutas frescas" }
+        ], "nota": "As medidas estão no rótulo de cada pote e no grupo da semana. Elas mudam conforme a embalagem." },
+      { "e": 1, "k": "pode", "n": "Quem pode fazer", "t": "Pode fazer a rotina?", "s": "A parte mais importante de saber.",
+        "itens": [
+          ["Está grávida ou amamentando", "nao", "Gravidez e amamentação: não faz a rotina."],
+          ["Toma remédio todo dia", "medico", "Fala antes com o médico e leva os rótulos."],
+          ["Adulto, sem problema de saúde e sem remédio", "sim", "Pode, seguindo o rótulo e o grupo."],
+          ["Uma criança", "nao", "Criança não faz a rotina."],
+          ["Tem pedra na vesícula ou problema nos rins", "medico", "Só com a liberação do médico."],
+          ["Fez cirurgia há pouco tempo ou bariátrica", "nao", "Cirurgia recente e bariátrica: não faz."],
+          ["Tem 70 anos", "medico", "Pessoa idosa, só com acompanhamento."]
+        ] },
+      { "e": 1, "k": "short", "n": "E depois da semana?", "v": "2026-12-20/claude/9dfe4e4e-depois-do-detox.mp4", "seg": 49, "live": "yt-mVCcS2_xTxY",
+        "q": [{ "p": "O que faz a semana valer a pena por mais tempo?", "o": ["Repetir a caixa todo mês", "Manter os bons hábitos depois", "Tomar mais Sal Amargo"], "c": 1, "x": "A semana abre a porta. O hábito é que fica." }] },
+      { "e": 2, "k": "fala", "n": "O jeito certo de falar", "t": "Qual você mandaria?",
+        "itens": [
+          { "certa": "É uma rotina de 7 dias com fibra, magnésio e minerais de uma alga do mar.", "errada": "Limpa o fígado e tira todas as toxinas.", "x": "Suplemento não limpa nem trata órgão. Conte o que tem na caixa e como é a semana." },
+          { "certa": "Não é para perder peso. É uma semana de água, fibra e comida de verdade.", "errada": "Você vai perder uns 5 quilos!", "x": "A Kaiabí não promete nada sobre peso." },
+          { "certa": "Você toma remédio? Então fala antes com o seu médico. Eu te mando a foto dos rótulos.", "errada": "Pode fazer sim, é tudo natural.", "x": "Natural também pede cuidado. Isso protege a pessoa e protege você." }
+        ] },
+      { "e": 2, "k": "resposta", "n": "O cliente respondeu", "t": "O que você responde?",
+        "itens": [
+          { "d": "Qualquer pessoa pode fazer?", "o": ["Não. Grávida, criança e quem fez cirurgia há pouco não fazem. Quer me contar se você toma algum remédio?", "Pode, é natural!", "Acho que sim."], "c": 0, "x": "Você respondeu a verdade e já puxou a conversa." },
+          { "d": "É ruim de tomar?", "o": ["Não, é uma delícia.", "O Sal Amargo é amargo mesmo, mas entra só no fim. O resto da semana é água e suco.", "É horrível."], "c": 1, "x": "Quem avisa antes ganha confiança." },
+          { "d": "Achei caro.", "o": ["Então deixa.", "Mas é barato!", "Entendo. São três produtos para a semana inteira. Tem também o Econômico, em pacotes. Quer ver os dois?"], "c": 2, "x": "Mostre o que vem e dê uma escolha." }
+        ] },
+      { "e": 2, "k": "manda", "n": "Mande para 1 pessoa", "t": "Agora, com alguém de verdade", "s": "Pense em quem ia gostar de uma semana mais leve.", "m": "Oi! Lembrei de você. É um teste de 1 minuto sobre a sua semana: água, prato e rotina. Me conta o que deu? {teste}" },
+      { "e": 2, "k": "prova", "n": "Mostre o que aprendeu", "corte": 4,
+        "q": [
+          { "p": "Quantos dias dura a rotina?", "o": ["3 dias", "7 dias, de segunda a domingo", "30 dias"], "c": 1, "x": "Começa na segunda e termina no domingo." },
+          { "p": "Quais são os três produtos do LithoKit?", "o": ["DextroMalic, Sal Amargo e LithoCaps em Pó", "Calmais, Ômega e NAC", "CURCU+, ArtroFlex e Protector"], "c": 0, "x": "O trio numa caixa só." },
+          { "p": "Uma cliente grávida quer fazer. O que você diz?", "o": ["Pode, em dose menor", "Pode, é natural", "Esta rotina não é para a gravidez"], "c": 2, "x": "Gravidez não faz a rotina." },
+          { "p": "Onde estão as medidas certas?", "o": ["No rótulo de cada pote e no grupo", "Na internet", "É só colocar no olho"], "c": 0, "x": "Rótulo e grupo, sempre." },
+          { "p": "“Emagrece quanto?” Qual é a melhor resposta?", "o": ["Uns 5 quilos", "Não é para perder peso. É uma semana de água, fibra e comida de verdade", "Depende da pessoa"], "c": 1, "x": "Nada de promessa sobre peso." }
+        ] },
+      { "e": 2, "k": "fim", "n": "Você aprendeu!" }
+    ],
+    "puxa": [
+      "Oi! Me tira uma curiosidade: quantos copos de água você bebe por dia?",
+      "Oi! Estou fazendo uma pesquisa com quem eu gosto: no seu almoço de hoje tinha verdura?",
+      "Oi! Tudo bem? Se você pudesse mudar uma coisa só na sua semana, seria a comida, a água ou o descanso?"
+    ],
+    "respostas": [
+      ["Contou como é a rotina", "Que legal você me contar! Olha esse teste de 1 minuto, é sobre isso mesmo. Me fala o que deu: {teste}"],
+      ["Quer saber o que é", "É uma rotina de 7 dias, de segunda a domingo. Vem numa caixa com três produtos: uma fibra para a água, minerais de uma alga do mar e o Sal Amargo, que fecha a semana. Quer que eu te mostre dia por dia?"],
+      ["Perguntou o preço", "O LithoKit, com os três produtos, sai por {preco:lithokit}. Tem também o Econômico, em pacotes, por {preco:lkeco}. Quer que eu te explique a diferença?"],
+      ["Achou caro", "Entendo você. São três produtos para a semana inteira, sem comprar um por um. Tem também o Econômico, em pacotes, por {preco:lkeco}. Quer ver os dois?"],
+      ["Toma remédio", "Que bom que você me contou. Fala antes com o seu médico, tá? Eu te mando a foto dos rótulos para você levar."],
+      ["Vai pensar", "Claro, sem pressa. A próxima semana começa numa segunda. Posso te lembrar no domingo?"],
+      ["Não quer agora", "Tudo bem! Obrigada por me responder. Se um dia quiser, é só me chamar."]
+    ],
+    "teste": {
+      "t": "A sua semana está leve?", "s": "4 perguntas, 1 minuto. O resultado sai na hora.", "img": "dx/casal.webp",
+      "q": [
+        { "id": "agua", "p": "Num dia comum, quanta água você bebe?", "o": [["pouca", "Até 2 copos"], ["media", "Uns 4 copos"], ["boa", "1 litro ou mais"]] },
+        { "id": "prato", "p": "No seu almoço de hoje tinha verdura ou legume?", "o": [["boa", "Metade do prato"], ["media", "Um pouquinho"], ["pouca", "Hoje não"]] },
+        { "id": "quando", "p": "Se fosse para cuidar mais de você, quando seria?", "o": [["ja", "Na próxima semana"], ["depois", "Mais para a frente"], ["olhando", "Só estou conhecendo"]] },
+        { "id": "cuidado", "p": "Alguma destas é com você?", "s": "É só para a sua segurança. Não é mandado para ninguém.", "o": [["nao", "Gravidez, amamentação, menos de 18 anos, quimioterapia, diverticulite, bariátrica ou cirurgia recente"], ["medico", "Mais de 60 anos, remédio todo dia ou algum problema de saúde"], ["livre", "Nenhuma delas"]] }
+      ],
+      "res": {
+        "livre": { "t": "A rotina de 7 dias combina com você", "x": "Ela organiza a semana: água já preparada, prato colorido e um passo por dia.", "img": "p-lithokit.webp", "prod": "LithoKit", "l": ["Três produtos numa caixa: DextroMalic, LithoCaps em Pó e Sal Amargo", "De segunda a domingo, um passo por dia", "Você não faz só: tem o grupo da semana e a ajuda de {nome}"], "z": "Oi, {nome}! Fiz o teste e deu que a rotina de 7 dias combina comigo. Me explica como funciona?" },
+        "medico": { "t": "Dá para conversar, com cuidado", "x": "Antes de começar qualquer rotina com suplemento, mostre os rótulos ao seu médico. {nome} te manda as fotos.", "img": "p-lithokit.webp", "prod": "LithoKit", "l": ["Leve os três rótulos na próxima consulta", "Enquanto isso: um copo de água ao acordar", "E verdura em metade do prato"], "z": "Oi, {nome}! Fiz o teste. Você me manda as fotos dos rótulos para eu mostrar ao meu médico?" },
+        "nao": { "t": "Agora, o melhor é o simples", "x": "A rotina com suplementos não é para este momento. Mas a parte mais gostosa da semana você já pode ter: os sucos e o prato colorido.", "img": "dx/prato.webp", "prod": "", "l": ["Um copo de água ao acordar", "Verdura e legume em metade do prato", "Um suco fresco no lugar do refrigerante"], "z": "Oi, {nome}! Fiz o teste e gostei das dicas. Você me manda as receitas dos sucos da semana?" }
+      },
+      "espelho": { "agua": { "pouca": "Você contou que bebe até 2 copos de água por dia.", "media": "Você contou que bebe uns 4 copos de água por dia.", "boa": "Você já bebe 1 litro ou mais de água por dia. Parabéns!" }, "prato": { "boa": "O seu prato já tem bastante verdura.", "media": "No almoço tinha só um pouquinho de verdura.", "pouca": "No almoço de hoje não teve verdura." } }
+    }
+  },
+  "desparasitacao": {
+    "n": "Desparasitação", "curto": "Desparasitação", "cliente": "casa protegida", "sub": "O que é verdade, como evitar e como falar", "premio": "escudo", "premioNome": "o escudo da casa protegida", "selo": "Sei explicar com segurança",
+    "etapas": [["Entender", "c-casa"], ["As tinturas", "c-parque"], ["Contar para alguém", "c-rua"]],
+    "passos": [
+      { "e": 0, "k": "short", "n": "O intestino faz muito mais", "v": "2026-12-20/claude/5ae46cc1-intestino-muito-mais.mp4", "seg": 50, "live": "yt-lqiuNctrVfE",
+        "q": [{ "p": "Além de digerir, o que o intestino faz?", "o": ["Absorve vitaminas e minerais", "Produz sangue", "Controla a visão"], "c": 0, "x": "É por ele que boa parte do que a gente come entra no corpo." }] },
+      { "e": 0, "k": "cartas", "n": "Por onde eles entram", "t": "Parasita entra pela boca e pelo pé", "s": "Toque em cada um.",
+        "itens": [
+          { "ic": "💧", "n": "Água sem tratamento", "s": "Poço, bica, gelo de origem duvidosa", "x": "Beba água filtrada ou fervida." },
+          { "ic": "🥬", "n": "Verdura e fruta mal lavadas", "s": "O ovo do verme não aparece a olho nu", "x": "Lave folha por folha e deixe de molho no hipoclorito, como diz a embalagem dele." },
+          { "ic": "🖐️", "n": "Mão sem lavar", "s": "Depois do banheiro e antes de comer", "x": "Água e sabão, sempre. É o jeito mais barato de proteger a casa." },
+          { "ic": "🦶", "n": "Pé descalço na terra", "s": "Onde não há esgoto tratado", "x": "Use calçado. Alguns entram pela pele." }
+        ], "nota": "Fonte: Manual MSD, infecções parasitárias." },
+      { "e": 0, "k": "fala", "n": "Quem descobre?", "t": "Sua amiga acha que está com verme. E agora?",
+        "itens": [
+          { "certa": "Vai ao posto e pede o exame de fezes. É ele que mostra se tem e qual é.", "errada": "Toma umas gotinhas que resolve.", "x": "Cada parasita pede um cuidado. Quem descobre é o exame, e quem trata é o médico." }
+        ] },
+      { "e": 0, "k": "short", "n": "5 hábitos simples", "v": "2026-12-20/claude/6a31c679-cinco-habitos-intestino.mp4", "seg": 50, "live": "yt-lqiuNctrVfE",
+        "q": [{ "p": "Qual destes ajuda o intestino todo dia?", "o": ["Fibra e água", "Pular refeição", "Dormir pouco"], "c": 0, "x": "Fibra, água, movimento e sono. Simples assim." }] },
+      { "e": 1, "k": "cartas", "n": "Conheça as tinturas", "t": "O que tem em cada frasco", "s": "Só o que está no rótulo e na ficha.",
+        "itens": [
+          { "img": "p-antipar.webp", "n": "Tintura AntiPar", "s": "6 plantas em gotas, 30 ml", "x": "Cravo-da-índia, funcho, mimosa púdica, anis-estrelado, romã e alho." },
+          { "img": "p-micrantha.webp", "n": "Tintura de Micrantha", "s": "Uma planta só, em gotas, 30 ml", "x": "É o extrato da Trema micrantha, feito em água e álcool." }
+        ], "nota": "O uso das duas é com orientação de um profissional de saúde." },
+      { "e": 1, "k": "pode", "n": "Quem pode usar", "t": "Pode usar a tintura?", "s": "Vale para a AntiPar e para a Micrantha.",
+        "itens": [
+          ["Uma criança", "nao", "Não é indicada para crianças."],
+          ["Está grávida ou amamentando", "nao", "Não é indicada na gravidez e na amamentação."],
+          ["Toma remédio todo dia", "medico", "Fala antes com o médico e leva o rótulo."],
+          ["Tem alergia a alho", "nao", "A AntiPar tem alho. Confira sempre a lista de plantas."],
+          ["Adulto, com orientação de um profissional", "sim", "Pode, na quantidade da ficha ou do profissional."]
+        ] },
+      { "e": 1, "k": "quiz", "n": "Pergunta rápida",
+        "q": [
+          { "p": "Quantas plantas tem a AntiPar?", "o": ["1", "6", "20"], "c": 1, "x": "Cravo-da-índia, funcho, mimosa púdica, anis-estrelado, romã e alho." },
+          { "p": "Tintura é remédio para verme?", "o": ["É, e é natural", "Não. Tratamento é com o médico", "Só se tomar em dobro"], "c": 1, "x": "É um extrato de plantas. Quem trata é o médico." }
+        ] },
+      { "e": 2, "k": "fala", "n": "O jeito certo de falar", "t": "Qual você mandaria?",
+        "itens": [
+          { "certa": "São 6 plantas em gotas, para usar com orientação de um profissional de saúde.", "errada": "Acaba com todos os vermes.", "x": "Prometer isso é proibido e pode atrasar o tratamento de alguém." },
+          { "certa": "Vamos cuidar da casa? Verdura bem lavada, água filtrada e mão limpa.", "errada": "Todo mundo tem verme e não sabe!", "x": "Medo afasta. Cuidado aproxima." },
+          { "certa": "Se tem sintoma, passa no posto primeiro. Eu te espero.", "errada": "Médico não entende disso.", "x": "Quem cuida de verdade encaminha." }
+        ] },
+      { "e": 2, "k": "resposta", "n": "O cliente respondeu", "t": "O que você responde?",
+        "itens": [
+          { "d": "Para que serve a AntiPar?", "o": ["Mata verme.", "É um extrato de 6 plantas, em gotas. Eu te mando o rótulo, e o uso é com orientação de um profissional.", "Serve para tudo."], "c": 1, "x": "Fale do que tem no frasco. Só isso já é bastante." },
+          { "d": "Posso dar para o meu filho?", "o": ["Não. Não é indicada para criança. Se ele tem sintoma, leva ao posto.", "Pode, metade da dose.", "Só à noite."], "c": 0, "x": "Criança é com o pediatra." },
+          { "d": "Estou com muita dor de barriga.", "o": ["Toma a tintura agora.", "Espera passar.", "Procura atendimento hoje, tá? Depois me conta como você está."], "c": 2, "x": "Primeiro a pessoa. A venda pode esperar." }
+        ] },
+      { "e": 2, "k": "manda", "n": "Mande para 1 pessoa", "t": "Um cuidado para a casa de alguém", "s": "Pense em quem tem criança, neto ou bicho em casa.", "m": "Oi! Achei esse teste de 1 minuto sobre os cuidados da casa: água, verdura e mão limpa. Vê como está a sua e me conta? {teste}" },
+      { "e": 2, "k": "prova", "n": "Mostre o que aprendeu", "corte": 4,
+        "q": [
+          { "p": "Como a maioria dos vermes entra no corpo?", "o": ["Pelo ar", "Pela água, pela comida e pela mão suja", "Pelo sol"], "c": 1, "x": "Por isso o cuidado começa na cozinha." },
+          { "p": "O que mostra se a pessoa tem parasita?", "o": ["O exame pedido pelo médico", "Um teste na internet", "A cor da língua"], "c": 0, "x": "Sem exame, é só palpite." },
+          { "p": "Criança pode usar a tintura?", "o": ["Pode", "Só no frio", "Não é indicada"], "c": 2, "x": "Nem criança, nem na gravidez ou na amamentação." },
+          { "p": "Qual frase você pode mandar?", "o": ["Acaba com os vermes", "São 6 plantas em gotas, com orientação de um profissional", "Substitui o remédio"], "c": 1, "x": "O que tem no frasco e quem orienta." },
+          { "p": "A cliente conta que está passando mal. O que vem primeiro?", "o": ["Procurar atendimento", "Fechar o pedido", "Mandar um vídeo"], "c": 0, "x": "Primeiro a pessoa." }
+        ] },
+      { "e": 2, "k": "fim", "n": "Você aprendeu!" }
+    ],
+    "puxa": [
+      "Oi! Dúvida de cozinha: como você lava a alface aí na sua casa?",
+      "Oi! Estou perguntando para as amigas: a água que vocês bebem é filtrada, fervida ou da torneira?",
+      "Oi! Tudo bem por aí? E os bichinhos da casa, estão com o vermífugo em dia?"
+    ],
+    "respostas": [
+      ["Contou como faz em casa", "Adorei saber! Olha esse teste de 1 minuto sobre os cuidados da casa. Me conta o que deu: {teste}"],
+      ["Quer dicas", "Três que mudam tudo: verdura lavada folha por folha, água filtrada ou fervida e mão com sabão antes de comer. Quer que eu te mande mais?"],
+      ["Perguntou da tintura", "A AntiPar é um extrato de 6 plantas, em gotas, para usar com orientação de um profissional de saúde. Não é para criança, nem na gravidez ou na amamentação. Quer ver o rótulo?"],
+      ["Perguntou o preço", "A Tintura AntiPar sai por {preco:antipar} e a de Micrantha por {preco:micrantha}. Quer que eu te mande os rótulos primeiro?"],
+      ["Está com sintoma", "Obrigada por me contar. Passa no posto e pede para ver isso, tá? O exame mostra o que é. Depois me fala como você está."],
+      ["Não quer agora", "Tudo bem! Obrigada por me responder. Se um dia quiser conversar, é só me chamar."]
+    ],
+    "teste": {
+      "t": "A sua casa está protegida?", "s": "4 perguntas, 1 minuto. O resultado sai na hora.", "img": "dx/prato.webp",
+      "q": [
+        { "id": "verdura", "p": "Como você lava as verduras?", "o": [["boa", "Folha por folha e deixo de molho"], ["media", "Passo na água"], ["pouca", "Compro lavada e uso direto"]] },
+        { "id": "agua", "p": "A água de beber da sua casa é…", "o": [["boa", "Filtrada, fervida ou mineral"], ["media", "Da torneira"], ["pouca", "De poço ou de bica"]] },
+        { "id": "mao", "p": "Antes de comer, a mão passa no sabão?", "o": [["boa", "Sempre"], ["media", "Quase sempre"], ["pouca", "Às vezes esqueço"]] },
+        { "id": "bicho", "p": "Tem cachorro ou gato em casa?", "o": [["boa", "Tenho, com vermífugo em dia"], ["pouca", "Tenho, e nem lembro quando foi"], ["boa2", "Não tenho"]] }
+      ],
+      "res": {
+        "boa": { "t": "A sua casa está bem cuidada", "x": "Você já faz o que mais protege. Continue assim e conte para quem você gosta.", "img": "dx/prato.webp", "prod": "", "z": "Oi, {nome}! Fiz o teste e a minha casa está bem cuidada. Você tem mais dicas?" },
+        "media": { "t": "Falta pouco para ficar redonda", "x": "Com um ajuste ou dois, a sua casa fica bem mais protegida.", "img": "dx/prato.webp", "prod": "", "z": "Oi, {nome}! Fiz o teste e tenho uns ajustes para fazer aqui em casa. Me ajuda com as dicas?" }
+      },
+      "dicas": { "verdura": "Lave folha por folha e deixe de molho no hipoclorito, como diz a embalagem dele", "agua": "Beba só água filtrada, fervida ou mineral", "mao": "Sabão na mão antes de comer e depois do banheiro", "bicho": "Pergunte ao veterinário sobre o vermífugo" },
+      "aviso": "Este teste é sobre hábitos, não sobre doença. Tem alguém com sintoma em casa? Procure a unidade de saúde: o exame é que mostra o que é."
+    }
+  }
+}
