@@ -1,0 +1,302 @@
+/* O texto da apresentação. Cada item é um passo da rolagem.
+   ato: capítulo · st: cena 3D · az/el: giro e altura da câmera (graus) · r: tamanho do que tem de caber · l: para onde olha
+   bg: cor · prod: produtos do momento (nome da foto, legenda; * = chega em janeiro) · pil: sinais do dia (0 a 1, na ordem de PILARES) · p: estado da cena · t: título (*destaque*) · s: apoio · m: letra miúda · x: bloco especial · fala: o que dizer
+   Os números do portal foram contados em 29/12/2026. Os do plano são conferidos por `node conferir.mjs`. */
+export const ATOS = ['Você', 'O consumo', 'A saúde', 'Um dia seu', 'O exemplo', 'A mesa', 'A conta', 'O que vem depois', 'O que vai com você', 'O seu ano', 'O ponto de partida'];
+
+const MAG = '#a3169d', LIL = '#f0bff1', ROS = '#e0115f', ESC = '#33093a', VER = '#017761', OURO = '#ffd24a', ROX = '#5d1a60';
+const AVISO = 'Exemplo ilustrativo, não é promessa de ganho. Plano Diretor Pró, todos ativos no mês, cada um levando R$ 200 em produtos (paga R$ 150). O resultado depende do trabalho de cada um.';
+const CENAS = 'Cenas ilustrativas. Cada pessoa sente do seu jeito.', IMAGINE = 'Cenas para imaginar, sem promessa de ganho nem de prazo. ';
+/* um lugar da vida: i = posição em LUGARES (vida.js) */
+const lugar = (i, o) => ({ ato: 3, st: 'vida', az: 17, el: 17, r: 2.75, l: [0, 1.02, 0], ...o, p: { vida: i, ...(o.p || {}) } });
+
+export const PASSOS = [
+  /* ---------- Você ---------- */
+  { ato: 0, st: 'hero', az: 0, el: 12, r: 3.5, l: [0, 1.5, 0], bg: MAG, x: 'capa',
+    t: 'O poder do *consumo inteligente*', s: 'Para quem já compra todo mês e nunca recebeu nada por isso.',
+    fala: 'Que bom que você veio. Esta é a nossa primeira apresentação de negócios de 2027, e ela não começa falando de dinheiro. Começa falando de você. Eu só te peço uma coisa: assiste até o fim com a cabeça aberta. No final, você decide o que faz com isso.' },
+  { ato: 0, st: 'avatar', az: 0, el: 9, r: 1.95, l: [0, 1.45, 0], bg: ROX, x: 'avatar',
+    t: 'Monte *a sua pessoinha*', s: 'É ela que vai viver esta história no seu lugar.',
+    fala: 'Antes de tudo, uma brincadeira séria. Monta aí uma pessoinha parecida com você: a pele, o cabelo, a roupa. A partir de agora, tudo o que ela viver nesta tela, eu quero que você imagine que é com você. Porque é.' },
+  { ato: 0, st: 'exemplo', az: -18, el: 24, r: 6.4, l: [0, .8, 0], bg: MAG, p: { onda: 1, tun: 1 },
+    t: 'Esta conversa é *para você*', s: 'que trabalha o dia inteiro e ainda chega em casa com a vida por fazer.',
+    fala: 'É para você que trabalha 8 horas por dia. Que passa 2 horas no trânsito. Que chega em casa e começa o segundo turno: janta, louça, filho, boleto. E que, no fim do mês, senta na mesa da cozinha para fazer conta.' },
+  { ato: 0, st: 'exemplo', az: 6, el: 24, r: 6.4, l: [0, .8, 0], bg: ROS, p: { onda: 1, tun: 2 },
+    t: 'Também é para você', s: 'que já tem o seu negócio, a sua clientela ou a sua história com o multinível.',
+    fala: 'É para você que já tem um negócio digital. Que tem loja, salão, consultório. Que dirige por aplicativo. E é, principalmente, para você que já tentou multinível e saiu machucado. Eu te entendo. Fica aqui comigo que hoje a conversa é outra.' },
+  { ato: 0, st: 'exemplo', az: 28, el: 24, r: 6.4, l: [0, .8, 0], bg: ROX, p: { onda: 1, tun: 3 },
+    t: 'E é para você que *cuida de todo mundo*', s: 'menos de você.',
+    fala: 'É para você que cuida do filho, da mãe, do marido, da casa, e se deixa para depois. Para você que está se aposentando e não quer parar. Para você que está começando a vida agora. E para você que só queria um respiro.' },
+  { ato: 0, st: 'exemplo', az: 0, el: 30, r: 6, l: [0, .6, 0], bg: ESC, p: { onda: 1, tun: 4 },
+    t: 'Vidas diferentes. *Uma coisa em comum.*', s: 'Todo mundo aqui consome. Todo santo dia.',
+    fala: 'Tem gente de todo tipo aqui. Mas tem uma coisa que todo mundo fez hoje: consumiu. Você tomou banho com um sabonete, escovou o dente, passou um perfume, lavou uma roupa, talvez tenha tomado uma vitamina. Guarda isso, porque é daqui que tudo sai.' },
+
+  /* ---------- O consumo ---------- */
+  { ato: 1, st: 'balcao', az: -16, el: 16, r: 4, l: [0, 1.4, 0], bg: LIL, p: { flui: 1 },
+    t: 'Sabonete, vitamina, perfume, *limpeza da casa*', s: 'Você já compra. Todo mês. A vida inteira.',
+    fala: 'Ninguém precisa te convencer a comprar sabonete. Você já compra. Vitamina, creme, perfume, produto de limpeza: já está no seu orçamento. Você já é cliente. A pergunta é: cliente de quem?' },
+  { ato: 1, st: 'balcao', az: 14, el: 14, r: 4, l: [0, 1.4, 0], bg: ROS, p: { flui: 1 },
+    t: 'O dinheiro vai. *E não volta.*', s: 'Quanto a farmácia, o mercado e a perfumaria já te devolveram?',
+    fala: 'Pensa em tudo o que você já deixou na farmácia, no mercado e na perfumaria nos últimos dez anos. Agora me fala: quanto disso voltou para você? Você ajudou a construir a loja dos outros. E está tudo bem, porque ninguém tinha te mostrado outro jeito.' },
+  { ato: 1, st: 'balcao', az: -8, el: 18, r: 4.3, l: [-.4, 1.5, 0], bg: OURO, p: { flui: 1, vira: 1 },
+    t: 'Consumo inteligente é *trocar a prateleira*', s: 'Você leva o que já usaria, paga menos e participa quando outras pessoas fazem o mesmo.',
+    fala: 'Consumo inteligente é isto: a mesma necessidade, em outra prateleira. Você continua cuidando de você e da sua casa. Só que agora paga menos e, quando outras pessoas começam a se cuidar por causa do seu exemplo, uma parte volta para você. Não é gastar mais. É gastar melhor.' },
+
+  /* ---------- A saúde ---------- */
+  { ato: 2, st: 'foto', az: -9, el: 3, r: 2.5, l: [0, 1.7, 0], bg: ESC, p: { foto: 0 },
+    t: 'Às vezes a gente não está bem. *Só se acostumou.*', s: 'O cansaço virou normal. O sono ruim virou normal.',
+    fala: 'Muita gente conhece a palavra saúde, mas não imagina que dá para se sentir melhor do que se sente hoje. A pessoa acha que está bem porque se acostumou. O cansaço virou normal, o sono ruim virou normal. E quando ela aprende e faz uma escolha mais consciente, começa a perceber, aos poucos, que dava para viver melhor.' },
+  { ato: 2, st: 'bateria', az: 0, el: 7, r: 2.35, l: [0, 1.05, 0], bg: VER, p: { enche: .2 },
+    t: 'O celular você *carrega todo dia*', s: 'E o corpo que carrega o celular?',
+    fala: 'A gente não deixa o celular chegar em 1%. Sai correndo atrás de tomada. Leva o carro na revisão. E esquece do corpo que carrega o celular e dirige o carro. O corpo também funciona com o que você coloca nele. E ele avisa quando a bateria está baixa: falta disposição, falta paciência, falta vontade.' },
+  { ato: 2, st: 'bateria', az: 0, el: 7, r: 2.35, l: [0, 1.05, 0], bg: VER, p: { enche: .92 }, x: 'niveis',
+    t: 'Tudo em dia, *o dia rende*', m: 'Funções reconhecidas pela Anvisa. Em dia não é em excesso: siga o rótulo. Suplemento alimentar não é remédio.',
+    fala: 'Olha para que serve cada uma. A vitamina D ajuda os músculos, os ossos e as defesas do corpo. A B12 ajuda a transformar o que você come em energia e cuida do sistema nervoso. O magnésio ajuda músculo e energia. A vitamina C, as defesas e o colágeno. Quando isso está em dia, você não nota a vitamina. Nota o dia: sobe a escada, brinca com o filho, chega no fim da tarde ainda sendo você.' },
+  { ato: 2, st: 'bateria', az: -14, el: 9, r: 2.35, l: [0, 1.05, 0], bg: ESC, p: { enche: .5 },
+    t: 'E *não é só com você*', s: 'Em pleno verão, metade dos adultos saudáveis de um estudo em três capitais estava com a vitamina D abaixo do ideal.', m: 'Estudo com 1.004 doadores de sangue de Salvador, São Paulo e Curitiba (PMC9728789). Abaixo do ideal, no estudo: menos de 30 ng/mL.',
+    fala: 'E não pensa que é só com você. Pesquisaram mais de mil adultos saudáveis em Salvador, em São Paulo e em Curitiba, em pleno verão. Metade estava com a vitamina D abaixo do ideal. No país do sol. Gente que trabalha dentro de sala, dentro de carro, dentro de casa. Gente como a gente. Cuidar do básico, todo dia, está na sua mão.' },
+  { ato: 2, st: 'degraus', az: -24, el: 13, r: 3.6, ax: 1.12, ay: .8, l: [3, 1.75, 0], bg: MAG, p: { sobe: 2, leve: 1 },
+    t: 'Dá para viver *um pouquinho melhor*', s: 'Um degrau de cada vez. E dá para subir sorrindo.',
+    fala: 'E calma: ninguém precisa virar outra pessoa. Não é dieta radical, não é acordar às 5 da manhã. É dormir um pouquinho melhor. É um copo de água a mais. É uma volta no quarteirão. É um tempinho para você. Cada coisa dessas é um degrau pequeno, e dá para subir sorrindo. Quer ver como fica um dia assim?' },
+
+  /* ---------- Um dia seu ---------- */
+  lugar(0, { bg: ROS, pil: [.72, .3, .25, .2, .35, .15], alta: 0,
+    t: '6h40. Você acorda *antes do despertador*', s: 'Dormiu bem. O corpo levantou junto com você.', m: CENAS,
+    fala: 'Vem comigo. São 6h40. Você abre o olho antes do despertador. Não tem aquela briga com a cama. Você se espreguiça, o cachorro já está ali, e o dia nem começou. Repara em você. Esse é o primeiro sinal.' }),
+  lugar(1, { bg: MAG, pil: [.72, .78, .3, .25, .48, .15], alta: 1, prod: [['polivit', 'Vitaminas'], ['omega', 'Ômega 3'], ['d3k2*', 'D3 + K2'], ['citra*', 'Citra']],
+    t: '7 horas. *O básico, junto do café*', s: 'Quem mora com você percebe primeiro.', m: '* Chegam em janeiro. ' + CENAS,
+    fala: 'Na mesa, junto do café: o polivitamínico, com B12 na forma metilcobalamina e metilfolato. O ômega com a dose de DHA escrita no rótulo. A D3 junto com a K2 e o Citra, vitamina C em cápsula, que chegam agora. Um minuto, e pronto. E a criança olha para você e fala: que animação hoje, hein?' }),
+  lugar(2, { bg: ESC, pil: [.72, .78, .35, .25, .48, .5], alta: 5,
+    t: '8 horas. O mesmo trânsito. *Outra cabeça.*', s: 'O celular vibra: alguém comprou pelo seu link.', m: '25% de uma compra de R$ 189. Exemplo, não é promessa de ganho.',
+    fala: 'O trânsito é o mesmo. Você é que não é. O celular vibra: alguém comprou pelo seu link enquanto você estava aí, no ônibus. 47 reais. Não resolve a vida. Mas é a primeira vez que o caminho para o trabalho trabalhou para você.' }),
+  lugar(3, { bg: VER, pil: [.72, .8, .82, .25, .48, .5], alta: 2,
+    t: '10 horas. *Alguém repara em você*', s: 'Você não ofereceu nada. A pergunta veio sozinha.', m: CENAS,
+    fala: 'Você não abriu a boca sobre produto. Está trabalhando, com a cabeça no lugar. E chega alguém na sua mesa: você tá com outra cara, o que anda fazendo? Olha a cor dessa pessoa mudando. Foi o seu exemplo que fez isso. Nenhum discurso faria.' }),
+  lugar(4, { bg: OURO, pil: [.72, .8, .82, .3, .5, .7], alta: 5,
+    t: 'Meio-dia e meia. *Só uma conversa*', s: 'Você conta o que usa e manda o link. Dois toques.', m: CENAS,
+    fala: 'No almoço você conta, do seu jeito. Sem palestra, sem insistir. É simples: eu uso, pago menos e indico para quem eu gosto. A pessoa pede o link. Você manda. Dois toques. Quem tem uma história de verdade não precisa de argumento.' }),
+  lugar(5, { bg: MAG, pil: [.74, .84, .82, .86, .55, .7], alta: 3, prod: [['powerfit', 'Creatina'], ['curcu', 'CURCU+'], ['coq10', 'Q10'], ['energyze*', 'Energyze']],
+    t: '6 da tarde. *O corpo pede mais uma volta*', s: 'E você já não vai sem companhia.', m: '* Rótulo novo em janeiro. ' + CENAS,
+    fala: 'Seis da tarde. Antes, nessa hora, era sofá. Hoje tem gente te esperando para caminhar. Olha quem está ali: aquela pessoa do trabalho, de manhã. Creatina, cúrcuma, coenzima Q10, o Energyze: cada um na sua rotina. E ninguém falou em negócio. Vocês estão vivendo.' }),
+  lugar(6, { bg: ROX, pil: [.76, .84, .82, .86, .96, .7], alta: 4, prod: [['ozon', 'Sabonete'], ['golden', 'Pontas'], ['creme', 'Creme'], ['enzilouca', 'Louça']],
+    t: '8 da noite. Você está ali. *De verdade.*', s: 'Banho tomado, louça feita, celular longe.', m: CENAS,
+    fala: 'Oito da noite. Banho tomado com o sabonete ozonizado, a louça saiu fácil, e você sentou. Não de corpo só. Você está ali. Contam a mesma história pela décima vez e você ri de novo. É para isso que serve disposição: para sobrar você para quem você ama.' }),
+  lugar(7, { bg: ESC, pil: [.95, .86, .84, .86, .96, .92], alta: 0, prod: [['calmais', 'Calmais']],
+    t: '10 e meia. *Um dia bom.*', s: 'Você se cuidou, cuidou de alguém, e uma parte voltou.', m: CENAS,
+    fala: 'Dez e meia. O Calmais, com magnésio e vitaminas do complexo B, fecha a rotina. Você olha o celular pela última vez: o que você gastou com você este mês já voltou. Apaga a luz. E dorme como quem fez a sua parte. Me diz uma coisa: esse dia é impossível? Ou só falta começar?' }),
+  { ato: 3, st: 'cidade', az: 14, el: 29, r: 9.6, l: [0, 0, 0], bg: ESC, p: { onda: .16 },
+    t: 'Agora olha *da janela para fora*', s: 'A sua casa acendeu. O resto da rua ainda não.',
+    fala: 'Agora sai da sua casa e olha a cidade de cima. A sua acendeu. As outras ainda estão no automático: acorda cansado, corre, dorme mal, repete. Sabe o que muda isso? Não é propaganda. É vizinho olhando para vizinho.' },
+  { ato: 3, st: 'cidade', az: 52, el: 34, r: 11, l: [0, 0, 0], bg: MAG, p: { onda: 1 },
+    t: 'É isso que a gente chama de *movimento*', s: 'Começa numa casa só. A sua.',
+    fala: 'Uma pessoa repara em você. Muda um hábito. Outra repara nela. E a cor vai pegando de casa em casa. Ninguém empurrou ninguém. Isso é um movimento: gente se cuidando porque viu alguém de quem gosta se cuidar. É isso que a Kaiabí faz. O resto é conta, e eu já vou te mostrar.' },
+  { ato: 3, st: 'hero', az: 24, el: 14, r: 3.6, l: [0, 1.5, 0], bg: ROS,
+    t: 'Nada a mais. *Só coisa melhor no lugar.*', s: 'O que já entra na sua casa, com até 50% de desconto acima da sua ativação do mês.', m: 'D3 + K2, Citra e o novo Energyze chegam em janeiro de 2027. Ativação: os primeiros R$ 100 do mês, em preço cheio.',
+    fala: 'E repara: nesse dia inteiro, você não comprou nada que já não usaria. Só trocou de lugar, pagando até metade do preço. Isso, sozinho, já valeria a pena. E olha que a gente nem começou a falar da parte boa.' },
+
+  /* ---------- O exemplo ---------- */
+  { ato: 4, st: 'exemplo', az: 0, el: 26, r: 5.2, l: [0, .7, 0], bg: ROX, p: { onda: 0 },
+    t: 'Você não precisa convencer ninguém. *Precisa viver.*', s: 'Quem convive com você percebe. E pergunta.',
+    fala: 'Aqui está a essência do multinível, e quase ninguém conta. Não é discurso, não é lista de contatos, não é incomodar parente. É exemplo. Você usa, você se cuida, você muda um hábito. Quem convive com você percebe. E pergunta: o que você está fazendo?' },
+  { ato: 4, st: 'exemplo', az: -14, el: 30, r: 6.6, l: [0, .7, 0], bg: MAG, p: { onda: 1 },
+    t: 'O seu exemplo *arrasta pessoas*', s: 'Você é o principal líder deste negócio, antes de qualquer equipe.',
+    fala: 'O principal líder deste negócio não sou eu. É você. Antes de ter equipe, você lidera a sua própria rotina. E quando você faz isso com verdade, as pessoas à sua volta se mexem também. Palavra convence por um dia. Exemplo arrasta.' },
+
+  /* ---------- A mesa ---------- */
+  { ato: 5, st: 'mesa', az: 0, el: 34, r: 2.7, l: [0, .5, 0], bg: ESC, p: { g: 0 },
+    t: 'Imagina uma *mesa com 4 cadeiras*', s: 'Você escolhe 4 pessoas de quem gosta.',
+    fala: 'Agora eu vou te explicar a multiplicação de um jeito que uma criança de 5 anos entende. Imagina uma mesa. Você e 4 cadeiras vazias. Eu quero que você pense em 4 pessoas de quem você gosta e que você queria ver mais bem cuidadas. Pensou? Guarda os nomes.' },
+  { ato: 5, st: 'mesa', az: 16, el: 34, r: 2.9, l: [0, .5, 0], bg: ESC, p: { g: 1 },
+    t: '*4 pessoas* se cuidando como você', s: 'Esse é o seu trabalho: cuidar bem de 4.',
+    fala: 'Essas 4 pessoas sentaram na sua mesa. Elas usam, se cuidam, contam com você. O seu trabalho não é achar cem pessoas. É cuidar bem de 4.' },
+  { ato: 5, st: 'mesa', az: 30, el: 46, r: 8.2, l: [0, 0, 0], bg: ESC, p: { g: 2 },
+    t: 'Cada uma abre *a própria mesa*', s: '4 mesas, 16 pessoas. E você continua cuidando de 4.',
+    fala: 'Aí acontece uma coisa bonita. Cada uma dessas 4 pessoas também gosta de alguém. E abre a própria mesa, com 4 cadeiras. São mais 16 pessoas se cuidando. E você continua cuidando das suas 4.' },
+  { ato: 5, st: 'mesa', az: 48, el: 56, r: 14.4, l: [0, 0, 0], bg: ESC, p: { g: 3 },
+    t: 'E cada uma dessas *também*', s: '4 + 16 + 64 = 84 pessoas. Você convidou 4.',
+    fala: 'E essas 16 fazem a mesma coisa. São mais 64. Soma comigo: 4, mais 16, mais 64. São 84 pessoas cuidando melhor de si. E você convidou quantas? Quatro.' },
+  { ato: 5, st: 'mutirao', az: 14, el: 24, r: 4, ax: .96, l: [0, .75, .2], bg: ROX,
+    t: 'Multiplicar não é fazer mais', s: 'É *mais gente* fazendo um pouco.',
+    fala: 'Multiplicar não é você correr mais, dormir menos, trabalhar dobrado. Sabe mutirão? Ninguém levanta uma casa sozinho num domingo. Mas se cada um leva um bloco, no fim da tarde ela está de pé. E ninguém foi para casa quebrado. É isso. Todo mundo faz um pouquinho, e o resultado é de todo mundo.' },
+
+  /* ---------- A conta ---------- */
+  { ato: 6, st: 'pessoa', az: -12, el: 12, r: 2.9, l: [0, 1.3, 0], bg: LIL,
+    t: 'Agora, a conta de *uma pessoa*', s: 'Ela leva R$ 200 em produtos no mês e paga R$ 150.', m: 'R$ 100 em preço cheio, que é a ativação, e os outros R$ 100 pela metade.',
+    fala: 'Agora a conta, bem devagar. Uma pessoa leva 200 reais em produtos no mês. Os primeiros 100 são em preço cheio: é a ativação. Os outros 100 saem pela metade. Ela leva 200 e paga 150. É sabonete, vitamina, creme. É o consumo dela.' },
+  { ato: 6, st: 'mesa', az: 10, el: 40, r: 2.9, l: [0, .8, 0], bg: ROX, p: { g: 1, moeda: 1 }, x: 'valores',
+    t: 'Quando ela se cuida, *uma parte volta*',  m: 'R$ 8 de cada pessoa ativa, mais o início rápido do plano Diretor Pró: 20%, 10% e 6,5% dos pontos. Cada R$ 3 pagos valem 1 ponto.',
+    fala: 'E porque ela chegou pelo seu exemplo, uma parte volta para você. Guarda só três números. Cada pessoa da sua mesa: 18 reais. Cada pessoa da mesa delas: 13 reais. Cada pessoa da mesa seguinte: 11 reais e 25. Todo ganho aqui nasce de um produto que alguém usou.' },
+  { ato: 6, st: 'mesa', az: 0, el: 36, r: 3, l: [0, .8, 0], bg: ESC, p: { g: 1, moeda: 1, pilha: .12 },
+    t: '4 pessoas: *R$ 72*', s: 'É pouco? Já é quase metade do seu próprio cuidado do mês.', m: AVISO,
+    fala: 'Com 4 pessoas, 72 reais no mês. Você pode olhar e dizer: é pouco. Eu olho e digo: já é quase metade do que você gastou com você mesmo. A farmácia nunca te devolveu 72 reais.' },
+  { ato: 6, st: 'mesa', az: 26, el: 46, r: 8, l: [0, .4, 0], bg: VER, p: { g: 2, moeda: 2, pilha: .36 },
+    t: '20 pessoas: *R$ 280*', s: 'O seu consumo do mês está pago. E ainda sobra.', m: AVISO,
+    fala: 'Com 20 pessoas, 280 reais. Os seus 150 do mês estão pagos e ainda sobram 130. Presta atenção no que aconteceu: a sua saúde deixou de ser uma despesa. Este é o primeiro objetivo de verdade, e ele está mais perto do que parece.' },
+  { ato: 6, st: 'mesa', az: 52, el: 52, r: 14, l: [0, 0, 0], bg: MAG, p: { g: 3, moeda: 3, pilha: 1 }, conta: 1000,
+    t: '84 pessoas: *R$ 1.000 por mês*', s: '4 na sua mesa, 4 na mesa de cada uma e mais 4.', m: 'E ainda cerca de R$ 200 do bônus de carreira Bronze. ' + AVISO,
+    fala: 'E com as três mesas completas: 4 vezes 18, 72. 16 vezes 13, 208. 64 vezes 11 e 25, 720. Soma: mil reais. Mil reais por mês, exatos, porque pessoas decidiram se cuidar. E ainda entra o bônus Bronze, de uns 200 reais. É um exemplo, não é promessa. Mas a conta é essa.' },
+  { ato: 6, st: 'compara', az: 0, el: 46, r: 8.6, l: [0, 0, 0], bg: ROX,
+    t: 'Uma cadeira a mais *muda tudo*', s: 'Mesas de 3: R$ 475 por mês. Mesas de 4: R$ 1.000.', m: AVISO,
+    fala: 'Olha que interessante. De um lado, todo mundo cuidou de 3 pessoas. Do outro, de 4. A diferença é uma cadeira por mesa. Uma. E o resultado sai de 475 para mil reais. Não é um desafio gigante. É uma diferença mínima, feita por todo mundo.' },
+  { ato: 6, st: 'mesa', az: 40, el: 50, r: 14, l: [0, 0, 0], bg: ESC, p: { g: 3, moeda: 0, vaz: .55 },
+    t: 'E na vida real? *Tem cadeira vazia.*', s: 'Gente que para, gente que muda de fase. Faz parte. Por isso não existe um caminho só.',
+    fala: 'Agora eu vou ser honesto com você, porque já te prometeram demais por aí. Na vida real tem cadeira vazia. Gente que entra e para, gente que muda de fase. Isso acontece em toda equipe, inclusive nas grandes. Por isso eu não vou te mostrar só um caminho. Vou te mostrar três.' },
+  { ato: 6, st: 'mesa', az: 20, el: 42, r: 8, l: [0, 0, 0], bg: ROX, p: { g: 2, moeda: 2, pilha: .5 }, x: 'caminhos',
+    t: 'Três caminhos para os *primeiros R$ 1.000*', m: 'Cliente: leva R$ 150 em produtos com você no mês, no preço de tabela. ' + AVISO,
+    fala: 'Começando do zero: 4 pessoas na mesa e 14 clientes que compram com você. Equilibrado: 20 pessoas e 11 clientes. Só com a mesa: as 84 pessoas. É o mesmo resultado, com pesos diferentes. No começo depende mais de você. Com o tempo, a mesa carrega junto.' },
+  { ato: 6, st: 'mesa', az: 8, el: 40, r: 7.6, l: [0, 0, 0], bg: ESC, p: { g: 2, moeda: 2, pilha: .4 }, x: 'calc',
+    t: 'Agora monte *o seu*', m: 'Simulação ilustrativa até a 3ª mesa, sem o bônus de carreira. Não é promessa de ganho.',
+    fala: 'Agora faz a sua conta. Mexe aí. Quantos clientes você acha que consegue atender? Quantas pessoas na sua mesa? E, de cada 10, quantas continuam? Seja sincero com você. O melhor número não é o maior. É o que você acredita e vai fazer.' },
+
+  { ato: 6, st: 'trilha', az: -10, el: 27, r: 4.5, l: [0, .6, 0], bg: MAG, x: 'semanas',
+    t: '1 cliente a cada 2 dias. *1 cadeira por semana.*', m: 'Cada cliente leva R$ 150 com você, no preço de tabela. É um ritmo, não um prazo. ' + AVISO,
+    fala: 'E se você quer um caminho só, para não pensar demais, guarda esta frase: um cliente a cada dois dias, uma cadeira por semana. Na primeira semana, o seu consumo já se pagou. Na segunda, passou da metade. Na quarta, são os seus primeiros mil reais. E no mês seguinte você não começa do zero: quem usou vai precisar repor. Chamar essa pessoa de volta vale mais do que achar outra.' },
+
+  /* ---------- O que vem depois ---------- */
+  { ato: 7, st: 'mesa', az: 70, el: 58, r: 25, l: [0, 0, 0], bg: MAG, p: { g: 4, moeda: 3, pilha: 1 },
+    t: 'E se as mesas *continuarem?*', s: '340 pessoas: cerca de R$ 4.700 por mês. Mesma regra, mesma conta.', m: 'Projeção com todas as cadeiras ocupadas, incluindo o bônus de carreira Ouro. ' + AVISO,
+    fala: 'E se essas 64 pessoas também puxarem uma cadeira? São 340 pessoas e uma projeção de uns 4.700 reais por mês. Você não aprendeu nada novo. É a mesma regra, repetida mais uma vez.' },
+  { ato: 7, st: 'mesa', az: 100, el: 64, r: 46, l: [0, 0, 0], bg: ESC, p: { g: 5, moeda: 3, pilha: 1 },
+    t: 'A sua mesa virou *uma cidade*', s: '1.364 pessoas: cerca de R$ 13.700 por mês.', m: 'Projeção matemática com todas as cadeiras ocupadas. Use como mapa, não como promessa. ' + AVISO,
+    fala: 'Mais uma vez, e são 1.364 pessoas, perto de 13.700 reais. Quero ser claro: isto é um mapa, com todas as cadeiras ocupadas. A vida tem curva. Mas olha o desenho: tudo isso saiu de uma mesa com 4 cadeiras.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [-0.1, 1.55, 0], bg: ROX, p: { sobe: 0, nome: 1 }, x: 'patamar', i: 0,
+    t: '*Bronze*', s: 'As mesmas 4 cadeiras do começo. É aqui que a sua mesa ganha nome.', m: 'Pessoas: no exemplo de 50 pontos cada. O percentual é sobre os pontos da rede, descontado o que a sua equipe já recebeu.',
+    fala: 'Primeiro degrau: Bronze. São 2 mil pontos no mês, perto de 40 pessoas se cuidando, com 4 pessoas diretas ativas. Reparou? As mesmas 4 cadeiras do começo. Você recebe 5% sobre os pontos da rede. Não é outro jogo. É a sua mesa, com nome.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [1.4, 2.07, 0], bg: ROX, p: { sobe: 1, nome: 1 }, x: 'patamar', i: 1,
+    t: '*Prata*', s: 'As suas 4 pessoas começam a formar as mesas delas.', m: 'Pessoas: no exemplo de 50 pontos cada. O percentual é sobre os pontos da rede, descontado o que a sua equipe já recebeu.',
+    fala: 'Segundo degrau: Prata. 6 mil pontos, umas 120 pessoas, e continuam sendo 4 diretas. O percentual vai para 8%. O que mudou? Não foi você correndo mais. Foi cada uma das suas 4 pessoas aprendendo a cuidar da própria mesa.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [2.9, 2.59, 0], bg: MAG, p: { sobe: 2, nome: 1 }, x: 'patamar', i: 2,
+    t: '*Ouro*', s: 'A mesa anda mesmo no dia em que você descansa.', m: 'Pessoas: no exemplo de 50 pontos cada. O percentual é sobre os pontos da rede, descontado o que a sua equipe já recebeu.',
+    fala: 'Terceiro degrau: Ouro. 15 mil pontos, umas 300 pessoas, e ainda 4 diretas. São 11%. Aqui acontece uma coisa gostosa: você tira um domingo de folga e a mesa continua funcionando, porque tem gente que já sabe fazer.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [4.4, 3.11, 0], bg: ROS, p: { sobe: 3, nome: 1 }, x: 'patamar', i: 3,
+    t: '*Rubi*', s: 'Entra a quinta cadeira. E o equilíbrio passa a contar mais.', m: 'Pessoas: no exemplo de 50 pontos cada. O percentual é sobre os pontos da rede, descontado o que a sua equipe já recebeu.',
+    fala: 'Quarto degrau: Rubi. 30 mil pontos, umas 600 pessoas, e agora são 5 diretas ativas. Você recebe 14%. É a hora de olhar para os lados: nenhuma perna da mesa pode carregar tudo sozinha.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [5.9, 3.63, 0], bg: VER, p: { sobe: 4, nome: 1 }, x: 'patamar', i: 4,
+    t: '*Diamante*', s: 'Você passa a ser reconhecido pelos líderes que ajudou a formar.', m: 'Do Diamante para cima: Liderança Elite de 3%, 2% e 1% sobre os Elites que você formar, em três gerações.',
+    fala: 'Quinto degrau: Diamante. 60 mil pontos, 6 diretas ativas e 20%, o maior percentual da carreira. E começa a Liderança Elite: 3% sobre a primeira geração de líderes Elite que você formou, 2% sobre a segunda e 1% sobre a terceira. Quem forma gente é reconhecido por isso.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [7.4, 4.15, 0], bg: VER, p: { sobe: 5, nome: 1 }, x: 'patamar', i: 5,
+    t: '*Duplo Diamante*', s: 'A Kaiabí começa a dividir com você um pedaço da pontuação da empresa inteira.', m: 'Continental: 5% da pontuação global, em brindes, para quem cumpre pontos, diretas ativas e equilíbrio entre as linhas no mesmo mês.',
+    fala: 'Sexto degrau: Duplo Diamante. 200 mil pontos e 8 diretas ativas. O percentual segue em 20%, e entra o Continental: a Kaiabí separa 5% da pontuação da empresa inteira, em brindes. Os Duplos Diamantes dividem 20% desse fundo.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [8.9, 4.67, 0], bg: MAG, p: { sobe: 6, nome: 1 }, x: 'patamar', i: 6,
+    t: '*Triplo Diamante*', s: '12 pessoas ao seu lado, cada uma com a própria história.', m: 'Continental: 5% da pontuação global, em brindes, para quem cumpre pontos, diretas ativas e equilíbrio entre as linhas no mesmo mês.',
+    fala: 'Sétimo degrau: Triplo Diamante. 600 mil pontos e 12 diretas ativas. No Continental, a fatia passa para 30% do fundo. Aqui você não conhece mais todo mundo pelo nome. Mas todo mundo sabe de onde a história começou.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [10.4, 5.19, 0], bg: ESC, p: { sobe: 7, nome: 1 }, x: 'patamar', i: 7,
+    t: '*Ônix*', s: 'O seu nome vira referência para quem está começando.', m: 'Continental: 5% da pontuação global, em brindes, para quem cumpre pontos, diretas ativas e equilíbrio entre as linhas no mesmo mês.',
+    fala: 'Oitavo degrau: Ônix. Um milhão e meio de pontos, com 12 diretas ativas. No Continental, os Ônix e os Imperiais dividem metade do fundo. É um degrau de quem caminhou anos, sem largar a mão de quem veio junto.' },
+  { ato: 7, st: 'degraus', az: -26, el: 15, r: 2.7, ay: .98, l: [11.9, 5.71, 0], bg: ESC, p: { sobe: 8, nome: 1 }, x: 'patamar', i: 8,
+    t: '*Imperial Ônix*', s: 'O último degrau. Pouca gente chega, e o caminho é o mesmo para todo mundo.', m: 'Continental: 5% da pontuação global, em brindes, para quem cumpre pontos, diretas ativas e equilíbrio entre as linhas no mesmo mês.',
+    fala: 'E o último degrau: Imperial Ônix. 3 milhões de pontos, 12 diretas ativas. Pouca gente chega aqui, e tudo bem. Você não precisa decidir isso hoje. O importante é saber que a escada existe, está escrita e é a mesma para todo mundo. E que ela começa numa mesa com 4 cadeiras.' },
+  { ato: 7, st: 'equil', az: -14, el: 16, r: 4.2, l: [0, 1.4, 0], bg: ROS, p: { bal: 0 },
+    t: 'Crescer certo vale mais que *crescer rápido*', s: 'Uma equipe grande de um lado só não sobe de patamar: cada lado conta até um limite.', m: 'Exemplo: para o Bronze, uma única linha conta no máximo metade dos 2.000 pontos.',
+    fala: 'Agora, estratégia. Tem gente que tem uma linha enorme e três paradas. E não gradua. Por quê? Porque o plano protege o equilíbrio: cada lado conta até um limite. Uma mesa com uma perna só não fica em pé.' },
+  { ato: 7, st: 'equil', az: 16, el: 18, r: 4.2, l: [0, 1.4, 0], bg: VER, p: { bal: 1 }, x: 'regras',
+    t: 'Quatro lados *firmes*',
+    fala: 'O jeito certo é simples. Fique ativo todo mês, porque sem ativação os bônus daquele mês se perdem. Cuide dos seus 4 antes de correr atrás do quinto. Ajude cada um a formar os 4 dele. E fale com a sua equipe toda semana. Isso é estrutura.' },
+  { ato: 7, st: 'exemplo', az: 10, el: 22, r: 5, l: [0, .8, 0], bg: ROX, p: { onda: 1 }, x: 'verbos',
+    t: 'Liderar é *fazer primeiro*',
+    fala: 'E liderar cabe em quatro verbos. Use. Conte. Convide. Acompanhe. Nesta ordem. Quem convida antes de usar não tem história para contar. Quem convida e não acompanha perde a pessoa em uma semana.' },
+
+  /* ---------- O que vai com você ---------- */
+  { ato: 8, st: 'mural', az: -20, el: 6, r: 5.6, l: [0, 0, 0], bg: ESC,
+    t: 'E você *não faz isso sozinho*', s: 'No dia em que você entra, tudo isto já é seu.',
+    fala: 'Aí você me pergunta: tá, mas o que eu vou falar? O que eu vou postar? Eu não sei gravar vídeo, eu não sei fazer arte. E você não precisa. Tudo isto que está girando na tela é material de verdade. No dia em que você entra, já é seu, dentro do Portal do Distribuidor.' },
+  { ato: 8, st: 'videos', az: -10, el: 9, r: 3.1, l: [0, 1.25, 0], bg: MAG,
+    t: 'Vídeos de 1 minuto que *explicam por você*', s: 'Você não grava, não edita, não escreve. Só manda.', m: 'Trechos reais de vídeos do Portal.',
+    fala: 'Olha estes aqui. Vídeo de um minuto em que o próprio produto se apresenta: o que tem dentro, para que serve, como usar. Com voz, com legenda, prontinho. Você não grava, não edita, não escreve. Alguém te perguntou do Calmais? Você manda o Calmais falando dele mesmo. Dois toques e já foi.' },
+  { ato: 8, st: 'catalogo', az: 0, el: 7, r: 2.35, l: [0, 1.75, 0], bg: ROX,
+    t: 'O seu *catálogo vivo*', s: 'Uma loja com o seu nome, que se apresenta sozinha. A pessoa toca em “Quero” e cai no seu WhatsApp.', m: 'Tela real da loja.',
+    fala: 'E este é o seu catálogo vivo. Esquece revista, esquece PDF. É uma loja com o seu nome, com foto linda, com som, que anda sozinha e conta o que cada produto faz pelo dia da pessoa. São quase 80 produtos, cada um com a própria página. Ela gostou? Toca em Quero, e cai direto no seu WhatsApp. No seu. A loja trabalha enquanto você está no seu trabalho.' },
+  { ato: 8, st: 'mural', az: 60, el: 4, r: 5.9, l: [.5, 0, 0], bg: ROS, x: 'numeros',
+    t: 'Tudo isto *já está lá*', m: 'Contagem de 29 de dezembro de 2026, com a perfumaria. Entra material novo toda semana.',
+    fala: 'Soma comigo: 392 vídeos, sendo 67 cortes das nossas lives. 215 fotos e artes. 51 lives completas para você assistir quando quiser. Quase 80 produtos no catálogo vivo e mais de 300 perguntas para você aprender brincando. Se você fosse pagar alguém para fazer isso, quanto custaria? Aqui, já vem com você.' },
+  { ato: 8, st: 'duelo', az: 0, el: 10, r: 3.3, l: [0, 1.4, 0], bg: ROS, p: { luta: 1 },
+    t: 'Aprender virou *duelo*', s: 'Cinco perguntas, um contra um, valendo pontos no ranking do mês.', m: 'Mais de 200 duelos entre distribuidores só em dezembro.',
+    fala: 'E ninguém gosta de apostila, né? Então a gente fez virar jogo. Você desafia um colega: cinco perguntas, um contra um. Quem acerta mais ganha ponto no ranking do mês. Só em dezembro já foram mais de 200 duelos. A pessoa aprende o produto rindo.' },
+  { ato: 8, st: 'sistema', az: 12, el: 6, r: 2.9, l: [0, 1.6, 0], bg: VER, p: { avisos: 0, trilho: 1 },
+    t: 'E o caminho dos R$ 1.000 *já vem desenhado*', s: 'O desafio mostra onde você está e só a próxima coisa a fazer.', m: 'Novidade do Portal do Distribuidor. Tela ilustrativa.',
+    fala: 'Lembra da frase? Um cliente a cada dois dias, uma cadeira por semana. Esse desafio fica no seu celular. Você abre e ele te mostra três coisas: onde você está, quanto falta e qual é a próxima coisa a fazer. Uma só. Quem usou e está na hora de repor aparece com a mensagem pronta. Você não precisa ser organizado. Ele é por você.' },
+  { ato: 8, st: 'sistema', az: -16, el: 6, r: 2.9, l: [0, 1.6, 0], bg: ROX, p: { avisos: 0 },
+    t: 'E vem aí *um sistema novo*', s: 'Escritório virtual novo, cadastro simples e tudo num lugar só. A Kaiabí investiu nisso para você.', m: 'Previsto para janeiro de 2027. Tela ilustrativa.',
+    fala: 'E 2027 começa com casa nova. A Kaiabí investiu num sistema novo: escritório virtual novo, cadastro sem dor de cabeça, tudo num lugar só. É para você gastar menos energia com burocracia e mais tempo com gente.' },
+  { ato: 8, st: 'vip', az: 0, el: 12, r: 3.1, l: [0, 1.2, 0], bg: MAG, p: { dias: 1 },
+    t: 'O novo *Cliente VIP*', s: 'Quem só quer se cuidar compra com condição especial e fica ligado a você. A cada compra, 25% são seus.', m: 'Sobre o valor líquido da compra: em R$ 180, são R$ 45.',
+    fala: 'Nem todo mundo quer fazer negócio, e tudo bem. Tem gente que só quer se cuidar. Para essa pessoa existe o novo Cliente VIP: ela compra com condição especial, resolve tudo sem complicação e fica 100% ligada a você. A cada compra dela, 25% são seus.' },
+  { ato: 8, st: 'vip', az: -10, el: 14, r: 3.1, l: [0, 1.2, 0], bg: VER, p: { dias: .1, manda: 1 },
+    t: 'Vínculo a gente cuida: *um contato a cada 90 dias*', s: 'Um material, um short, uma live, uma oferta, um produto. Tudo isso conta.',
+    fala: 'E vínculo é igual planta: a gente rega. Para essa pessoa continuar ligada a você, basta uma interação a cada 90 dias. Mandou um short, conta. Mandou uma live, um material, uma oferta, um produto: conta. É um contato em três meses. O tempo passa num piscar de olhos, e quem é lembrado volta.' },
+  { ato: 8, st: 'sistema', az: 8, el: 6, r: 3.05, ax: 1.16, l: [.12, 1.6, 0], bg: ROX, p: { avisos: 1 }, x: 'lembretes',
+    t: 'E o sistema *lembra você*', m: 'Recursos do novo sistema, previsto para janeiro de 2027.',
+    fala: 'E você não precisa guardar isso na cabeça. O sistema avisa antes de completar os 90 dias. Sugere a oferta certa para cada data do ano. Olha o que aquela pessoa costuma comprar e te dá uma ideia do que mandar. Você só coloca o carinho.' },
+  { ato: 8, st: 'vip', az: 10, el: 14, r: 3.8, ax: 1.1, l: [1.05, 1.2, 0], bg: ROS, p: { dias: 0, livre: 1 },
+    t: 'Ninguém tira *a sua cliente*', s: 'Se passarem 90 dias sem nenhum contato, ela fica livre para escolher. E só muda se comprar com outra pessoa.',
+    fala: 'E se passar 90 dias sem nenhum contato? Ninguém pega a sua cliente e entrega para outro. Ela só fica livre. Se ela resolver comprar com outra pessoa, passa a ser cliente dessa pessoa. Se ela voltar para você, continua com você.' },
+  { ato: 8, st: 'foto', az: -8, el: 2, r: 2.4, ax: .96, ay: .66, l: [0, 1.6, 0], bg: VER, p: { foto: 1 },
+    t: 'É justiça *com quem cuida*', s: 'Todo mundo tem o seu momento de vida. E quem está presente não pode perder a vez.',
+    fala: 'Isso não é para apertar ninguém. Todo mundo tem o seu momento de vida, e a porta continua aberta. Mas tem gente aqui trabalhando, ligando, cuidando. Não é justo essa pessoa perder a oportunidade para uma base esquecida. A cada três meses, a gente revisa a casa junto. Isso é meritocracia.' },
+
+  { ato: 8, st: 'volta', az: -10, el: 24, r: 3.9, l: [0, 1, .6], bg: ESC,
+    t: 'Para onde vai *o seu dinheiro?*', s: 'Até 50% já fica com você, no desconto. E, dos R$ 100 da sua ativação, até R$ 40 voltam para 5 pessoas da rede.', m: 'R$ 8 por geração, da 1ª à 5ª, para quem estiver ativo.',
+    fala: 'Vamos abrir a conta da empresa. Nas marcas tradicionais, o que sobra vai para propaganda, para intermediário e para a margem delas. Aqui, até metade fica com você no desconto. E dos 100 reais da sua ativação, até 40 voltam para 5 pessoas da rede: 8 reais para cada uma. A gente cobre os custos, separa o que precisa para crescer e divide.' },
+
+  /* ---------- O seu ano ---------- */
+  lugar(8, { ato: 9, bg: VER,
+    t: 'Imagina março. *O mês que se pagou.*', s: 'Você se cuidou o mês inteiro e não pesou no bolso.', m: IMAGINE + 'No exemplo do plano, 20 pessoas ativas geram R$ 280 no mês.',
+    fala: 'Fecha a conta do negócio um segundo e volta para a sua sala. É março. Você abre o celular e o seu cuidado do mês inteiro já se pagou. Você mostra para quem mora com você. Aquela pessoa que duvidou, lembra? Agora ela quer entender. Guarda essa cena. Olha a sua cara nela.' }),
+  lugar(9, { ato: 9, bg: MAG,
+    t: 'Imagina junho. *A mesa está cheia.*', s: 'E cada história ali começou no dia em que você falou com alguém.', m: IMAGINE.trim(),
+    fala: 'Junho. Aquela mesa de 4 cadeiras não é mais desenho. Tem gente de verdade sentada nela, e uma fala para a outra: ela também me chamou. Você olha em volta e percebe que não montou uma equipe. Juntou gente boa. E todo mundo ali está melhor do que quando chegou.' }),
+  lugar(10, { ato: 9, bg: ROS,
+    t: 'Imagina setembro. *Os R$ 1.000 têm destino.*', s: 'Um passeio. Um curso. Uma conta que parou de tirar o seu sono.', m: IMAGINE + 'O resultado depende do trabalho de cada um.',
+    fala: 'Setembro. Os seus primeiros mil reais do mês têm destino. Para um, é o curso do filho. Para outro, é a prestação que tirava o sono. Aqui, é um passeio. Olha a pipa. Olha quem está segurando. Qual é o seu? Escreve aí num papel, agora: para que você quer esses mil reais?' }),
+  lugar(11, { ato: 9, bg: ROX,
+    t: 'Imagina dezembro. *Quem recebe é você.*', s: 'Chega alguém com o mesmo medo que você tinha hoje. E você puxa a cadeira.', m: IMAGINE.trim(),
+    fala: 'E chega dezembro de 2027. Numa reunião igual a esta, entra alguém desconfiado, cansado, achando que isso não é para ele. Você reconhece aquele olhar, porque era o seu. E você fala: eu também achava. Senta aqui. Olha a cor voltando. É nesse dia que você entende tudo o que eu falei hoje.' }),
+
+  /* ---------- O ponto de partida ---------- */
+  { ato: 10, st: 'mesa', az: 0, el: 34, r: 2.7, l: [0, .5, 0], bg: ESC, p: { g: 0 },
+    t: 'A escolha não começa no resultado. *Começa no ponto de partida.*', s: 'E o ponto de partida é você.',
+    fala: 'Você viu a cidade inteira. Agora eu quero voltar aqui, para onde tudo começou: você e 4 cadeiras. A escolha não começa quando você olha para o resultado final. Começa quando você olha para o ponto de partida. E o ponto de partida é você ser o exemplo.' },
+  { ato: 10, st: 'hero', az: -20, el: 12, r: 3.6, l: [0, 1.5, 0], bg: VER, x: 'trinta',
+    t: 'Os seus próximos *30 dias*',
+    fala: 'Então, como é que esse dia começa? Semana 1: escolha 3 produtos que você já usaria. Semana 2: use todo dia e repare em você. Semana 3: conte para 4 pessoas o que você está fazendo. Semana 4: senta com elas e mostra esta apresentação. Só isso.' },
+  { ato: 10, st: 'hero', az: 16, el: 12, r: 3.6, l: [0, 1.5, 0], bg: ROX, x: 'kits',
+    t: 'Escolha *por onde entrar*', m: '30% de desconto na adesão, aplicado no cadastro. Condição de hoje, pode mudar. A adesão não tem garantia de devolução além dos direitos previstos em lei.',
+    fala: 'Você escolhe por onde entrar, e em todos eles o seu dinheiro vira produto. Starter, para quem quer consumir com desconto. Empreendedor, para começar a sua mesa. Diretor Pró, para ganhar até a quinta mesa, que é o exemplo que eu usei hoje.' },
+  { ato: 10, st: 'mesa', az: 0, el: 30, r: 2.8, l: [0, .8, 0], bg: MAG, p: { g: 1, nomes: 1 }, x: 'nomes',
+    t: 'Quem vai sentar *na sua mesa?*',
+    fala: 'Lembra dos 4 nomes que eu pedi para você guardar? Escreve aí. Agora olha para eles sentados na sua mesa. A pessoa que te convidou para estar aqui hoje fez exatamente isso: escreveu o seu nome.' },
+  { ato: 10, st: 'falta', az: -12, el: 15, r: 2.55, l: [0, .95, .2], bg: MAG, x: 'cta',
+    t: 'A mesa está pronta. *Falta você.*', s: 'Daqui a um ano, você vai querer ter começado hoje.', m: 'Desconto aplicado no cadastro, sobre o valor em produtos do plano. Condição de hoje, pode mudar.',
+    fala: 'Eu não vou te pedir para acreditar em mim. Vou te pedir uma coisa bem menor: senta. A mesa está pronta, a cadeira é sua, e tem gente te esperando. O seu dinheiro vira produto, o Portal já vem junto e o caminho está desenhado. Daqui a um ano, você vai querer ter começado hoje. Aperta esse botão agora, enquanto eu ainda estou aqui com você. Bora?' },
+];
+
+/* cartões que passam pela tela no começo: [grupo, foto ou cor, frase] */
+export const TUNEL = [
+  [1, 'f-boxes', 'trabalha 8 horas por dia'], [1, '#ffd24a', 'passa 2 horas no trânsito'], [1, 'f-mae', 'chega em casa e começa o segundo turno'], [1, 'f-cansada', 'faz conta no fim do mês'],
+  [2, 'g6', 'já tem um negócio digital'], [2, 'g9', 'tem loja, salão ou consultório'], [2, 'g1', 'dirige por aplicativo'], [2, 'f-duvida', 'já tentou multinível e se frustrou'],
+  [3, 'g3', 'cuida da família inteira'], [3, 'g12', 'está se aposentando e não quer parar'], [3, 'g4', 'está começando a vida agora'], [3, 'g2', 'só queria um respiro'],
+];
+
+/* sinais do dia, na ordem usada em `pil` */
+export const PILARES = ['Sono', 'Energia', 'Foco', 'Corpo', 'Família', 'Bolso'];
+export const NIVEIS = [['Vitamina D', 'músculos, ossos e defesas'], ['Vitamina B12', 'energia do que você come e sistema nervoso'], ['Magnésio', 'músculos e energia'], ['Vitamina C', 'defesas e colágeno']];
+/* o ritmo: [semana, clientes somados, cadeiras, o que muda] */
+export const SEMANAS = [['1ª semana', 4, 1, 'O seu consumo se pagou'], ['2ª semana', 8, 2, 'Passou da metade'], ['3ª semana', 11, 3, 'Falta pouco'], ['4ª semana', 14, 4, 'Os primeiros R$ 1.000']];
+export const POTES = ['omega', 'd3k2', 'golden', 'citra', 'powerfit', 'curcu', 'ozon', 'energyze', 'polivit', 'calmais', 'coq10', 'enzilouca'];
+export const FOTOS = ['f-cansada', 'amigas'];
+export const PORTAL = [['392', 'vídeos prontos'], ['67', 'cortes das lives'], ['215', 'fotos e artes'], ['51', 'lives completas'], ['78', 'produtos no catálogo vivo'], ['309', 'perguntas de quiz']];
+export const LEVA = ['O seu dinheiro *inteiro em produtos*', 'O Portal, *392 vídeos* e o *catálogo vivo*', 'O caminho dos *primeiros R$ 1.000*', 'Uma mesa que *já te espera*'];
+export const CAMINHOS = [
+  { n: 'Começando', mesa: 4, traz: 0, cli: 14, d: 'Mais do seu tempo, começa já' },
+  { n: 'Equilibrado', mesa: 4, traz: 4, ger: 2, cli: 11, d: 'A mesa começa a ajudar' },
+  { n: 'Só com a mesa', mesa: 4, traz: 4, ger: 3, cli: 0, d: 'Leva mais tempo, pesa menos' },
+];
+export const KITS = [
+  ['Starter', 400, 280, 'Para consumir com 40% de desconto. Sem ganhos de rede.'],
+  ['Empreendedor', 800, 560, 'Até 50% de desconto e início rápido em 3 gerações.'],
+  ['Diretor Pró', 1800, 1260, 'Até 50% de desconto e início rápido em 5 gerações. É o do exemplo.'],
+];
+export const TRINTA = [['Semana 1', 'Escolha 3 produtos que você já usaria.'], ['Semana 2', 'Use todo dia e repare em você.'], ['Semana 3', 'Conte para 4 pessoas o que está fazendo.'], ['Semana 4', 'Sente com elas e mostre esta apresentação.']];
+export const REGRAS = [['Fique ativo todo mês', 'Sem ativação, os bônus daquele mês se perdem.'], ['Cuide dos seus 4', 'Antes de correr atrás do quinto.'], ['Ajude cada um a formar 4', 'É aqui que a mesa multiplica.'], ['Fale com a equipe toda semana', 'Presença segura mais que promessa.']];
+export const VERBOS = [['Use', 'para ter história'], ['Conte', 'o que mudou no seu dia'], ['Convide', 'sem insistir'], ['Acompanhe', 'até a pessoa andar sozinha']];
+export const LEMBRETES = [['Aviso antes dos 90 dias', 'para ninguém ser esquecido'], ['Ofertas para cada data do ano', 'com a mensagem pronta'], ['Sugestão pelo que a pessoa já comprou', 'na hora certa de repor'], ['Shorts, lives e materiais', 'e cada envio já conta como contato']];
