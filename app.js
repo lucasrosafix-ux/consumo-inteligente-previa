@@ -1,5 +1,6 @@
 /* Liga o roteiro às cenas: a rolagem anda pelos passos e tudo se mistura entre um e outro. */
 import { FAZ, T, lim, lerp, suave, mola } from './cenas.js';
+import { vidaTempo } from './vida.js';
 import * as R from './roteiro.js';
 import * as K from './conta.js';
 import { EU, PELES, CABS, BLUSAS, TIPOS } from './gente.js';
@@ -50,11 +51,19 @@ function mede() { W = innerWidth; H = innerHeight; const r = W < H; passoH = Mat
     const { d, m } = PA[i]; d.style.transform = 'none'; d.style.zoom = ''; const pt = m && m.offsetParent !== undefined && m.getBoundingClientRect().height ? m.getBoundingClientRect().top - 8 : H - 84, c0 = d.getBoundingClientRect(); if (c0.bottom > pt) d.style.zoom = Math.max(.84, (pt - c0.top) / c0.height); let de = d.getBoundingClientRect().bottom + 12, ate = pt; const fl = document.body.classList.contains('fala'); if (q.pil && !fl) ate = Math.min(ate, $('#pil').getBoundingClientRect().top - 8); if (fl) ate = Math.min(ate, H * .52); if (ate - de < 150) de = ate - 150; q.dx = 0; q.fx = .95; q.dy = (de + ate) / 2 / H - .5; q.fy = (ate - de) / H; if (q.v.tun > 0 && q.v.tun < 4) TOPO[q.v.tun] = [(de + ate) / 2, (ate - de) / 2];
   }); }
 
+/* Ritmo: onde a pessoinha anda (de um lugar ao outro, de um degrau ao outro), a passagem dura o tempo de uma pessoa andando,
+   venha a ordem da seta, do dedo ou da roda. Quem tem pressa aperta de novo: com outro passo na fila, ela acelera. */
+const RIT = S.slice(0, -1).map((p, i) => { const q = S[i + 1]; return p.st !== q.st ? 0 : p.st === 'vida' ? vidaTempo(p.p.vida, q.p.vida) : p.st === 'degraus' && p.p.nome && q.p.nome ? 2.7 * Math.abs(q.p.sobe - p.p.sobe) : 0; }); let vel = 0;
+function segue(alvo, falta, dt) {
+  const m = Math.abs(falta); if (m > 6 || parado) { cur = alvo; vel = 0; return; } if (m < .0004) { cur = alvo; vel = 0; return; }
+  const seg = lim(falta > 0 ? Math.floor(cur + 1e-4) : Math.ceil(cur - 1e-4) - 1, 0, N - 2), T0 = RIT[seg], pressa = 1 + Math.max(0, m - 1.02) * 7, max = (T0 ? 1 / T0 : 1.15) * pressa, quer = Math.sign(falta) * Math.min(max, m * (T0 ? 2.4 : 9)), ac = Math.max(max / (T0 ? .4 : .16), Math.abs(vel) > max ? 9 : 0) * dt;
+  vel += lim(quer - vel, -ac, ac); if (Math.sign(vel) === Math.sign(falta)) vel = Math.sign(vel) * Math.min(Math.abs(vel), m / Math.max(dt, .001)); cur += vel * dt;
+}
 const P = {}, mira = new T.Vector3(); let cur = 0, t0 = 0, mx = 0, lento = 0, ultimo = -1;
 function quadro(agora) {
   requestAnimationFrame(quadro); const dt = Math.min(.05, (agora - t0) / 1000 || 0); t0 = agora; if (document.hidden) return;
-  const alvo = lim(scrollY / passoH, 0, N - 1); cur = Math.abs(alvo - cur) > 6 ? alvo : cur + (alvo - cur) * (1 - Math.exp(-dt * 11)); if (Math.abs(alvo - cur) < .0004) cur = alvo;
-  const i = Math.min(N - 2, Math.floor(cur)), f = cur - i, e = suave((f - .1) / .8), A = Q[i], B = Q[i + 1], t = parado ? 3 : agora / 1000, mesma = A.st === B.st;
+  const alvo = lim(scrollY / passoH, 0, N - 1); segue(alvo, alvo - cur, dt);
+  const i = Math.min(N - 2, Math.floor(cur)), f = cur - i, e = RIT[i] ? lim((f - .04) / .92) : suave((f - .1) / .8), A = Q[i], B = Q[i + 1], t = parado ? 3 : agora / 1000, mesma = A.st === B.st;
   for (const k of NUM) { let a = A.v[k], b = B.v[k]; P[k] = lerp(a, b, e); }
   /* textos */
   PA.forEach((q, k) => { const d = Math.abs(cur - k), o = 1 - suave((d - .17) / .24), on = o > .01; if (on || q.on) { for (const x of [q.d, q.m]) if (x) { x.style.opacity = o; x.style.visibility = on ? 'visible' : 'hidden'; x.style.pointerEvents = o > .7 ? 'auto' : 'none'; } q.d.style.transform = `translateY(${(k - cur) * 60}px)`; q.on = on; } });
@@ -80,7 +89,7 @@ function quadro(agora) {
 }
 
 /* ---------- andar pelos passos ---------- */
-let anima = 0; const vai = (n, seco) => { n = lim(n, 0, N - 1); const y0 = scrollY, y1 = n * passoH, id = ++anima, ti = performance.now(), dur = seco || parado ? 0 : 1150; const q = a => { if (id !== anima) return; const u = dur ? lim((a - ti) / dur) : 1; scrollTo(0, lerp(y0, y1, u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)); if (u < 1) requestAnimationFrame(q); }; if (dur) requestAnimationFrame(q); else { scrollTo(0, y1); cur = n; } }; window.vai = vai;
+let anima = 0; const vai = (n, seco) => { n = lim(n, 0, N - 1); const y0 = scrollY, y1 = n * passoH, id = ++anima, ti = performance.now(), dur = seco || parado ? 0 : 1150; const q = a => { if (id !== anima) return; const u = dur ? lim((a - ti) / dur) : 1; scrollTo(0, lerp(y0, y1, u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)); if (u < 1) requestAnimationFrame(q); }; if (dur) requestAnimationFrame(q); else { scrollTo(0, y1); cur = n; vel = 0; } }; window.vai = vai;
 const base = () => Math.round(scrollY / passoH); let destino = null, dl = 0; const anda = d => { const agora = performance.now(); destino = (agora - dl < 900 && destino !== null ? destino : base()) + d; dl = agora; vai(destino); };
 $('#ava').onclick = () => anda(1); $('#vol').onclick = () => anda(-1); $('#come').onclick = () => vai(1); addEventListener('wheel', () => { anima++; }, { passive: true }); addEventListener('touchstart', () => { anima++; }, { passive: true });
 addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key, m = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[k]; if (m && !(k === ' ' && e.target.tagName === 'BUTTON')) { e.preventDefault(); anda(m); } else if (k === 'Home') { e.preventDefault(); vai(0); } else if (k === 'End') { e.preventDefault(); vai(N - 1); } else if (k.toLowerCase() === 'f') falar(); });

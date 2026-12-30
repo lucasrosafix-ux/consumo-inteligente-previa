@@ -34,8 +34,10 @@ const G = { corpo, cabeca, rosto, bochecha, braco: osso(.05, .17), ante: osso(.0
 const s = Math.sin, c = Math.cos, mx = Math.max, neutro = () => ({ aE: [0, .16, .12], aD: [0, .16, .12], lE: [0, 0], lD: [0, 0], y: 0, incl: 0, cab: 0, vira: 0, gira: 0 });
 const POSES = {
   parado: (t, f) => ({ ...neutro(), y: s(t * 2 + f) * .008, vira: s(t * .6 + f) * .35, cab: s(t * .9 + f) * .05, aE: [s(t + f) * .06, .16, .2], aD: [-s(t + f) * .06, .16, .2] }),
-  anda: (t, f) => { const p = t * 7 + f, q = s(p); return { ...neutro(), aE: [q * .7, .14, .5], aD: [-q * .7, .14, .5], lE: [-q * .62, mx(0, c(p)) * .85], lD: [q * .62, mx(0, -c(p)) * .85], y: Math.abs(c(p)) * .035, incl: .06, gira: q * .06 }; },
-  corre: (t, f) => { const p = t * 10 + f, q = s(p); return { ...neutro(), aE: [q * 1.05, .16, 1.5], aD: [-q * 1.05, .16, 1.5], lE: [-q * .95 - .1, .35 + mx(0, c(p)) * 1.3], lD: [q * .95 - .1, .35 + mx(0, -c(p)) * 1.3], y: Math.abs(c(p)) * .09, incl: .17, gira: q * .1 }; },
+  anda: (t, f) => { const p = t * 7 + f, q = s(p); return { ...neutro(), aE: [q * .7, .14, .5], aD: [-q * .7, .14, .5], lE: [-q * .68, mx(0, c(p)) * .9], lD: [q * .68, mx(0, -c(p)) * .9], y: Math.abs(c(p)) * .035, incl: .06, gira: q * .06 }; },
+  corre: (t, f) => { const p = t * 8.2 + f, q = s(p); return { ...neutro(), aE: [q * 1.05, .16, 1.5], aD: [-q * 1.05, .16, 1.5], lE: [-q * .95 - .1, .35 + mx(0, c(p)) * 1.3], lD: [q * .95 - .1, .35 + mx(0, -c(p)) * 1.3], y: Math.abs(c(p)) * .09, incl: .17, gira: q * .1 }; },
+  /* subir um degrau: um joelho alto, o outro empurra */
+  degrau: () => ({ ...neutro(), aE: [.45, .16, .6], aD: [-.75, .16, .8], lE: [-1.12, 1.2], lD: [.22, .12], incl: .13, cab: .06 }),
   acena: (t, f) => ({ ...neutro(), aD: [-.2, 2.55 + s(t * 7 + f) * .28, .35], y: Math.abs(s(t * 3.5 + f)) * .02, cab: s(t * 1.7 + f) * .06, vira: .12 }),
   espreguica: (t, f) => { const k = .5 + .5 * s(t * 1.1 + f); return { ...neutro(), aE: [-.15, lerp(1.9, 2.75, k), .5 - k * .4], aD: [-.15, lerp(1.9, 2.75, k), .5 - k * .4], y: k * .03, incl: -.06 - k * .07, cab: -.18 * k }; },
   festa: (t, f) => { const k = Math.abs(s(t * 4.4 + f)); return { ...neutro(), aE: [-.1, 2.5 + s(t * 9 + f) * .2, .3], aD: [-.1, 2.5 - s(t * 9 + f) * .2, .3], lE: [-.35 * k, .6 * k], lD: [-.12 * k, .35 * k], y: k * .2, gira: s(t * 2.2 + f) * .25 }; },
@@ -76,10 +78,10 @@ export class Povo {
     for (const q of [i * 2, i * 2 + 1]) { m.braco.setColorAt(q, cor(bl)); m.ante.setColorAt(q, cor(PELES[o.pele], .75)); m.mao.setColorAt(q, cc); m.coxa.setColorAt(q, cor(o.calca)); m.perna.setColorAt(q, cc); m.pe.setColorAt(q, cor(o.pes || '#fff')); }
     for (const k in m) m[k].instanceColor.needsUpdate = true; this.vi[i] = o;
   }
-  /* pose: nome, ou [de, para, quanto] para misturar duas */
+  /* pose: nome, ou [de, para, quanto, relógio da segunda] para misturar duas */
   poe(i, { x = 0, y = 0, z = 0, ry = 0, s: e = 1, pose = 'parado', t = 0, f = i * 1.7, deita = 0, crianca = 0 }) {
     const m = this.m, o = this.vi[i]; if (e < .002) { for (const k in m) { if (DUPLA.has(k)) { m[k].setMatrixAt(i * 2, zero); m[k].setMatrixAt(i * 2 + 1, zero); } else m[k].setMatrixAt(i, zero); } return; }
-    const j = Array.isArray(pose) ? NJ(POSES[pose[0]](t, f), POSES[pose[1]](t, f), pose[2]) : POSES[pose](t, f), cr = crianca ? .66 : 1; e *= cr;
+    const j = Array.isArray(pose) ? NJ(POSES[pose[0]](t, f), POSES[pose[1]](pose[3] ?? t, f), pose[2]) : POSES[pose](t, f), cr = crianca ? .66 : 1; e *= cr;
     junta3(B, x, y + j.y * e, z, 0, ry + j.gira, 0, e); if (deita) B.multiply(junta3(J1, 0, 0, 0, -Math.PI / 2, 0, 0)); if (j.incl) B.multiply(junta3(J1, 0, 0, 0, j.incl, 0, 0));
     m.corpo.setMatrixAt(i, B); H.copy(B).multiply(junta3(J1, 0, 1.045, 0, j.cab, j.vira, 0, crianca ? 1.22 : 1)); m.cabeca.setMatrixAt(i, H); m.rosto.setMatrixAt(i, H); m.bochecha.setMatrixAt(i, H);
     for (let k = 0; k < 6; k++) m['cab' + k].setMatrixAt(i, o && o.tipo === k ? H : zero);

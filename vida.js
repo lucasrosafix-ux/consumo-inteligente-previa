@@ -33,8 +33,16 @@ function cartaz(h, larg) {
 const quebra = t => t.split('\n');
 
 /* ---------- a cidade em volta de quem anda ---------- */
-const PASSO = 8.2, FRENTE = 1.68;
+const PASSO = 6, FRENTE = 1.68;
+/* passo de gente: PASSADA = quantas voltas de perna por unidade andada (o pé não escorrega); ANDAR = velocidade */
+const ANDAR = 1.62, PASSADA = .69;
 export const vidaX = i => i * PASSO;
+/* do lugar i ao seguinte: sai pela frente, segue pela calçada e entra */
+const rotas = []; function rota(i) {
+  if (rotas[i]) return rotas[i]; const A = LUGARES[i].eu, B = LUGARES[Math.min(LUGARES.length - 1, i + 1)].eu, ax = vidaX(i) + A.x, bx = vidaX(i + 1) + B.x, c = new T.CatmullRomCurve3([[ax, A.z], [ax + .3, 1.02], [ax + 1.25, FRENTE], [bx - 1.25, FRENTE], [bx - .3, 1.02], [bx, B.z]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal'); c.arcLengthDivisions = 160; return rotas[i] = { c, m: c.getLength() };
+}
+/* segundos que uma pessoa leva de um lugar ao outro */
+export const vidaTempo = (a, b) => { let m = 0; for (let i = Math.min(a, b); i < Math.max(a, b); i++) m += rota(i).m; return Math.min(5.2, m / ANDAR + .5); };
 export function vida() {
   const g = new T.Group(), rua = new T.Group(), povo = new Povo(g, 1 + Math.max(...LUGARES.map(l => l.gente.length)) * 3, { sombra: true }), POR = Math.max(...LUGARES.map(l => l.gente.length)); g.add(rua);
   /* celular na mão de quem usa */
@@ -45,13 +53,17 @@ export function vida() {
   g.anda = (P, t) => {
     const v = lim(P.vida || 0, 0, L.length - 1); g.position.x = -v * PASSO * g.scale.x; const dt = Math.min(.1, Math.max(0, t - ta)); ta = t; const i0 = Math.min(L.length - 1, Math.floor(v)), u = v - i0, perto = Math.round(v);
     const cara = JSON.stringify(EU); if (cara !== vEu) { vEu = cara; povo.pinta(0, EU); }
-    L.forEach((l, i) => { const d = Math.abs(i - v); const cabe = suave((.86 - d) / .3); l.cabe = cabe; l.q.visible = l.via.visible = cabe > .01; l.q.scale.setScalar(Math.max(.001, cabe)); l.via.scale.x = lerp(.7, 1, suave(d * 3)) * cabe + .001; l.rel = d < .16 ? l.rel + dt : d > .5 ? 0 : l.rel; if (l.q.visible) l.vivo(t, l.rel, P); });
+    L.forEach((l, i) => { const d = Math.abs(i - v); const cabe = i < v ? suave((.63 - d) / .15) : suave((.86 - d) / .3); l.cabe = cabe; l.q.visible = l.via.visible = cabe > .01; l.q.scale.setScalar(Math.max(.001, cabe)); l.via.scale.set(lerp(.7, 1, suave(d * 3)) * cabe + .001, cabe + .001, cabe + .001); l.rel = d < .16 ? l.rel + dt : d > .5 ? 0 : l.rel; if (l.q.visible) l.vivo(t, l.rel, P); });
     /* quem vive em cada lugar: três lugares por vez dividem as mesmas vagas */
     [i0 - 1, i0, i0 + 1].forEach(i => { const vaga = ((i % 3) + 3) % 3, l = L[i]; for (let k = 0; k < POR; k++) { const n = 1 + vaga * POR + k, o = l?.gente[k]; if (!o || !l.q.visible) { povo.poe(n, { s: 0 }); continue; } if (grade[vaga] !== i) povo.pinta(n, { ...Povo.alguem(o.id ?? i * 9 + k, o.blusa), ...(o.cara || {}) }, 1); const w = o.move ? o.move(t, l.rel) : o; if (o.cinza) { const c = suave((l.rel - o.cinza) / 1.2); if (Math.abs(c - (o.c ?? -1)) > .02) { o.c = c; povo.pinta(n, { ...Povo.alguem(o.id ?? i * 9 + k, o.blusa), ...(o.cara || {}) }, c); } } povo.poe(n, { ...o, ...w, x: vidaX(i) + (w.x ?? o.x), t, f: (o.f ?? k * 2.1), s: (o.s || 1) * 1.1 * l.cabe }); } if (l && l.q.visible) grade[vaga] = i; });
     /* eu: parada no lugar, ou andando na calçada até o próximo */
-    const A = L[i0].eu, Bq = L[Math.min(L.length - 1, i0 + 1)].eu, ax = vidaX(i0) + A.x, bx = vidaX(i0 + 1) + Bq.x, pts = [[ax, A.y || 0, A.z], [ax + .3, 0, FRENTE], [bx - .3, 0, FRENTE], [bx, Bq.y || 0, Bq.z]], cp = [0]; for (let k = 1; k < 4; k++) cp.push(cp[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][2] - pts[k - 1][2]));
-    let est; if (u < .002 || i0 === L.length - 1) est = { x: ax, y: A.y || 0, z: A.z, ry: A.ry || 0, pose: A.pose, deita: A.deita }; else { const dd = suave(u) * cp[3]; let k = 1; while (k < 3 && dd > cp[k]) k++; const w = (dd - cp[k - 1]) / (cp[k] - cp[k - 1] || 1), p = pts[k - 1], n = pts[k], ry = Math.atan2(n[0] - p[0], n[2] - p[2]), ka = suave(dd / .55), kb = suave((cp[3] - dd) / .55), m = Math.min(ka, kb), qual = ka < kb ? A : Bq, gi = (de, para, q) => de + Math.atan2(Math.sin(para - de), Math.cos(para - de)) * q; est = { x: lerp(p[0], n[0], w), y: lerp(p[1], n[1], suave(w * (k === 1 ? 2 : 1) - (k === 3 ? 0 : 0))), z: lerp(p[2], n[2], w), ry: gi(qual.ry || 0, ry, m), pose: m > .98 ? 'anda' : [qual.pose, 'anda', m], deita: m < .4 && qual.deita }; est.tt = dd * 1.05; }
-    povo.poe(0, { ...est, t: est.tt !== undefined ? est.tt + t * .25 : t, f: 0, s: 1.16 });
+    const A = L[i0].eu, Bq = L[Math.min(L.length - 1, i0 + 1)].eu; let est;
+    if (u < .002 || i0 === L.length - 1) est = { x: vidaX(i0) + A.x, y: A.y || 0, z: A.z, ry: A.ry || 0, pose: A.pose, deita: A.deita };
+    else {
+      const R = rota(i0), dd = u * R.m, p = R.c.getPointAt(u), q = R.c.getTangentAt(u), falta = R.m - dd, ka = suave(dd / .7), kb = suave(falta / .7), m = Math.min(ka, kb), qual = ka < kb ? A : Bq, de = qual.ry || 0, para = Math.atan2(q.x, q.z), y = lerp(lerp(A.y || 0, 0, suave(dd / .6)), Bq.y || 0, 1 - suave(falta / .6));
+      est = { x: p.x, y, z: p.z, ry: de + Math.atan2(Math.sin(para - de), Math.cos(para - de)) * m, pose: [qual.pose, 'anda', m, dd * PASSADA], deita: m < .4 && qual.deita };
+    }
+    povo.poe(0, { ...est, t, f: 0, s: 1.16 });
     /* celulares */
     let nf = 0; const comFone = p => typeof p === 'string' && /cel/.test(p); const poeFone = n => { if (nf < 4 && povo.pega?.[n]) { const m = fone[nf++]; m.position.copy(povo.pega[n]); m.rotation.set(-.7, 0, 0); m.visible = true; } }; if (comFone(est.pose)) poeFone(0); [i0, i0 + 1].forEach(i => L[i]?.gente.forEach((o, k) => { if (comFone(o.pose) && L[i].q.visible) poeFone(1 + (i % 3) * POR + k); })); for (; nf < 4; nf++) fone[nf].visible = false;
     /* balões em conversa e sinais que sobem */
