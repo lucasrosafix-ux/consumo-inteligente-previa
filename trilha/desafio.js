@@ -34,10 +34,10 @@ if (K) {
     ['Quem perguntou o preço', 'Quem pergunta já está pensando.', 'Oi! Você tinha me perguntado o preço, lembra? Está tudo aqui, com foto e valor. Me fala qual você gostou:', 1],
     ['Quem comprou no começo da trilha', 'Pode estar acabando.', 'Oi! Os seus produtos já estão acabando? Me fala que eu separo o próximo para você não ficar sem.', 0],
   ];
-  const EUS = ['a', 'b', 'c', 'd', 'e', 'f'], PL = { pro: 'Diretor Pró', emp: 'Empreendedor', sta: 'Starter' };
+  const PL = { pro: 'Diretor Pró', emp: 'Empreendedor', sta: 'Starter' };
 
   /* ---------- a memória ---------- */
-  const VAZIO = { v: 2, eu: '', plano: 'emp', volta: 1, ini: '', corte: 0, ok: {}, cli: [], dias: [], ativo: '', usa: 0, outra: 0, rede: {}, fim: [] };
+  const VAZIO = { v: 2, av: null, plano: 'emp', volta: 1, ini: '', corte: 0, ok: {}, cli: [], dias: [], ativo: '', usa: 0, outra: 0, rede: {}, fim: [] };
   let S = { ...VAZIO, ...(LS.get(CHAVE, null) || {}) }, AUTO = null, leu = false, esp = 0;
   const manda = () => { const t = K.TK(); if (t && leu && !K.APOIO) K.RPC('portal_desafio', { p_token: t, p_dados: S }).catch(() => { }) };
   function grava() { S.em = Date.now(); if (!K.APOIO) LS.set(CHAVE, S); clearTimeout(esp); esp = setTimeout(manda, 700) }
@@ -87,8 +87,15 @@ if (K) {
   }
   const anel = p => { const r = 53, L = 2 * Math.PI * r, g = p.q > 1 ? 13 : 0, s = L / p.q - g; return `<svg class="tl-r" viewBox="0 0 120 120" aria-hidden="true">${[...Array(p.q)].map((_, k) => `<circle cx="60" cy="60" r="${r}" class="${k < p.f ? 'on' : ''}" stroke-dasharray="${s} ${L - s}" transform="rotate(${-90 + k * 360 / p.q + (g / 2) / L * 360} 60 60)"/>`).join('')}</svg>` };
   const img = (n, w, c = '') => `<img src="${IMG}${n}.webp" width="${w}" height="${w}" alt="" class="${c}" draggable="false">`;
-  /* g = desenho grande (5 quadros), para a comemoração; sem g, o da trilha (14 quadros) */
-  const camadas = (n, g = '') => [...Array(n)].map((_, k) => `${IMG}usa-${n - k}${g}.webp`).concat(`${IMG}eu-${S.eu || 'a'}${g}.webp`), veste = (n = S.usa, g = '') => camadas(n, g).map(u => `url(${u})`).join(','), traz = n => camadas(n, 'g').forEach(u => { new Image().src = u });
+  /* ---------- a pessoinha que a pessoa montou (portal/boneco.js) ----------
+     O aparelho desenha as figuras uma vez e guarda (caches 'k-boneco'). Sem 3D no aparelho, entram as prontas (eu-*.webp e usa-*.webp). */
+  let FIG = null, semTres = false; const PRE = {}, MB = () => import(window.KBONECO || '/portal/boneco.js?v=1');
+  const parecida = () => { const p = (S.av && S.av.pele) || 0, c = (S.av && S.av.cabCor) || 0; return c > 6 && c < 10 && p < 4 ? 'd' : p > 7 ? 'e' : p > 5 ? 'c' : p > 3 ? 'a' : 'b' }, camadas = g => [...Array(S.usa)].map((_, k) => `${IMG}usa-${S.usa - k}${g}.webp`).concat(`${IMG}eu-${parecida()}${g}.webp`);
+  const fundo = g => FIG ? `url(${FIG[g || 't']})` : semTres ? camadas(g).map(u => `url(${u})`).join(',') : 'none', boneco = (g = '') => `<i data-fig="${g}" style='background-image:${fundo(g)}'></i>`, repinta = () => $$('[data-fig]').forEach(e => { e.style.backgroundImage = fundo(e.dataset.fig) });
+  const gera = n => PRE[n] || (PRE[n] = MB().then(m => m.figuras(S.av, n)).catch(() => { semTres = true; return null })), traz = n => gera(n);
+  async function vesteAgora() { if (!S.av) return; const n = S.usa, f = await gera(n); if (n !== S.usa) return; FIG = f; repinta(); if (f && !K.APOIO) MB().then(m => LS.set('k_trilha_fig', m.chave(S.av, n))).catch(() => { }) }
+  /* no Início: só mostra o que já está guardado, sem carregar o 3D */
+  async function daGaveta() { const k = LS.get('k_trilha_fig', ''); if (FIG || !k || !S.av) return; try { const c = await caches.open('k-boneco'), L = await Promise.all(['t', 'g'].map(s => c.match(`${location.origin}/k-boneco/${k}-${s}`))); if (L.every(Boolean)) { const [t, g] = await Promise.all(L.map(async x => URL.createObjectURL(await x.blob()))); FIG = FIG || { t, g }; cartao() } } catch (e) { } }
   function bolinhas(cur) {
     const c = conta(); return TRILHA.map((n, i) => { const p = passo(i, S, c), q = G[i], ag = i === cur, bruto = n.k === 'presente' || n.k === 'fim', t = NOME(p);
       return `<button type="button" class="tl-n tl-${n.e} ${p.feito ? 'ok' : ''} ${ag ? 'ag' : p.f && !p.feito ? 'meio' : ''} ${bruto ? 'br' : ''}" style="left:${q.x}px;top:${q.y}px" data-i="${i}" aria-label="${t}. ${p.feito ? 'Feito' : ag ? `É a sua vez${p.q > 1 ? `, ${p.f} de ${p.q}` : ''}` : p.f ? `${p.f} de ${p.q}` : 'Ainda não feito'}"${ag ? ' aria-current="step"' : ''}>${(ag || (p.f && !p.feito)) && !bruto ? anel(p) : ''}<span class="tl-d">${img(n.k === 'presente' && p.feito ? 'i-aberto' : ICONE[n.k], n.k === 'fim' ? 118 : bruto ? 92 : 62)}</span>${p.feito && n.k !== 'fim' ? '<i class="tl-ok" aria-hidden="true">✓</i>' : ''}<b class="tl-t">${ag ? `<small>${p.feito ? 'Feito!' : p.f ? `${p.f} de ${p.q}` : 'Agora'}</small>` : ''}${t}</b></button>` }).join('');
@@ -99,18 +106,18 @@ if (K) {
   function pinta(cur = atual()) {
     const p = $('#tl-p'); if (!p) return; const novaVolta = S.ok.fim, mesNovo = S.ok.ativar && !ativoAgora(), rep = !mesNovo && !novaVolta && clientes().find(x => x.falta <= 0 && !x.chamou);
     G = geo(p.clientWidth); p.style.height = G.H + 'px'; const hd = $('header'); p.parentNode.style.setProperty('--tl-topo', hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight + 'px' : 'env(safe-area-inset-top,0px)');
-    p.innerHTML = caminho(cur) + paisagem(cur) + ETAPAS.map(([t], e) => `<div class="tl-e tl-${e} ${TRILHA[cur].e < e ? 'longe' : ''}" style="top:${G.faixa[e]}px"><small>Etapa ${e + 1} de 4</small><b>${t}</b></div>`).join('') + bolinhas(cur) + `<button type="button" class="tl-eu" id="tl-eu" aria-label="Trocar a pessoinha"><i style="background-image:${veste()}"></i></button>`;
+    p.innerHTML = caminho(cur) + paisagem(cur) + ETAPAS.map(([t], e) => `<div class="tl-e tl-${e} ${TRILHA[cur].e < e ? 'longe' : ''}" style="top:${G.faixa[e]}px"><small>Etapa ${e + 1} de 4</small><b>${t}</b></div>`).join('') + bolinhas(cur) + `<button type="button" class="tl-eu" id="tl-eu" aria-label="Mudar a minha pessoinha">${boneco()}</button>`;
     $('#tl-cab').innerHTML = placa() + (mesNovo ? `<div class="tl-mes"><p><b>Mês novo.</b> Ative para os ganhos da sua mesa continuarem.</p><button type="button" id="tl-at">Já ativei</button></div>` : '') + (rep ? `<div class="tl-mes"><p><b>${esc(rep.n)}</b> comprou há ${REPOR - rep.falta} dias. Que tal um oi?</p><button type="button" id="tl-rp">Mandar</button></div>` : '') + (novaVolta ? `<button type="button" class="btn v" id="tl-nv">Começar outra volta</button>` : '');
-    $$('.tl-n').forEach(b => b.onclick = () => abre(+b.dataset.i)); $('#tl-eu').onclick = () => andando || escolhe(); $('#tl-topo').onclick = extrato;
+    $$('.tl-n').forEach(b => b.onclick = () => abre(+b.dataset.i)); $('#tl-eu').onclick = () => andando || monta(); $('#tl-topo').onclick = extrato;
     if (mesNovo) $('#tl-at').onclick = () => { S.ativo = mes(hoje()); grava(); reg('mes'); pinta() }; if (novaVolta) $('#tl-nv').onclick = outraVolta; if (rep) $('#tl-rp').onclick = () => andando || conversa(passo(cur), 'tl-' + TRILHA[cur].e, 1);
     poe(onde < 0 ? cur : onde);
   }
   function poe(i) { onde = i; const e = $('#tl-eu'), q = G[i]; if (!e) return; e.style.transition = 'none'; e.style.transform = `translate(${q.ex}px,${q.y}px)`; e.className = 'tl-eu' + (q.ex > q.x ? ' esq' : '') }
   const centra = (i, suave) => { const p = $('#tl-p'); if (p && G) scrollTo({ top: Math.max(0, p.getBoundingClientRect().top + scrollY + G[i].y - innerHeight * .46), behavior: suave && !CALMO ? 'smooth' : 'auto' }) };
   function tela() {
-    if (!S.eu || !S.ini) return comeco(); K.topo('#', 'Meus primeiros R$ 1.000'); onde = -1; andando = false;
+    if (!S.av || !S.ini) return comeco(); K.topo('#', 'Meus primeiros R$ 1.000'); onde = -1; andando = false;
     K.tela(`<h1 class="tl-h1">Meus primeiros R$ 1.000</h1><div class="tl"><div class="tl-cab" id="tl-cab"></div><div class="tl-p" id="tl-p"></div><p class="np-aviso">Conta de exemplo, pelas regras do plano, com o que você anotou. Não é promessa de ganho: o que vale é o que aparece no escritório virtual.</p></div>`);
-    pinta(); centra(onde); document.fonts && document.fonts.ready.then(() => $('#tl-p') && !andando && !$('#tl-f') && (pinta(), centra(onde)));
+    pinta(); centra(onde); vesteAgora(); document.fonts && document.fonts.ready.then(() => $('#tl-p') && !andando && !$('#tl-f') && (pinta(), centra(onde)));
   }
   let lg = 0; addEventListener('resize', () => { const p = $('#tl-p'); if (!p || andando || p.clientWidth === lg) return; lg = p.clientWidth; pinta() });
 
@@ -125,7 +132,7 @@ if (K) {
     if (el && feito) el.classList.add('ok', 'pula'); try { navigator.vibrate && navigator.vibrate(18) } catch (e) { }
     const r = el.getBoundingClientRect(); if (feito) confete(r.left + r.width / 2, r.top + r.height / 2); if (dif >= 1) { moedas(el); setTimeout(() => sobe(antes, c.total), 700) }
     eu.classList.add('festa'); fala(aviso || VIVA[(S.dias.length + i) % VIVA.length]); await espera(CALMO ? 500 : 1500); if (!$('#tl-p')) return; eu.classList.remove('festa'); cartao(); if (feito && vai !== i) { el.classList.remove('ag'); el.classList.add('indo') }
-    if (vai !== velho) await anda(velho, vai); andando = false; if (!$('#tl-p')) return; onde = vai; pinta(); centra(vai, 1); if (vai === FIM) traz(4); if (TRILHA[vai].k === 'presente' || (vai === FIM && chegou(c))) { await espera(500); if (!$('#tl-f') && $('#tl-p')) abre(vai) }
+    if (vai !== velho) await anda(velho, vai); andando = false; if (!$('#tl-p')) return; onde = vai; pinta(); centra(vai, 1); if (vai === FIM) await traz(4); if (TRILHA[vai].k === 'presente' || (vai === FIM && chegou(c))) { await espera(500); if (!$('#tl-f') && $('#tl-p')) abre(vai) }
   }
   /* no passo de uma pessoa andando, bolinha por bolinha; se for longe, vai direto */
   async function anda(de, ate) {
@@ -179,28 +186,32 @@ if (K) {
     const lk = K.L ? K.L().convite : '', m = `Oi! Separei uma apresentação curta que tem muito a ver com você. Assiste com som 🎧 e me conta o que achou:\n${lk}`, f = folha(`${cab('i-convite', p.feito ? 'Convite mandado' : 'Convide 1 pessoa', p.feito ? 'Quer convidar mais alguém? A cadeira é sempre bem-vinda.' : 'Alguém que já usa, ou que quer um dinheiro a mais. O convite explica tudo por você.')}${balao(m)}${zap}`, t);
     f.onclick = async e => { if (!e.target.closest('[data-a="vai"]')) return; const ok = await K.enviar(K.ehCelular() ? 'apps' : 'wa', m, 'convite'); if (!ok) return; const v = conta().total; hojeFoi(); const novo = !p.feito; S.ok['c' + p.e] = 1; grava(); reg('convite', { e: p.e }); novo ? cumpriu(p.i, v, 'Convite enviado!') : fecha() };
   }
-  const figura = (cl = '') => `<div class="tl-fig gr ${cl}"><i style="background-image:${veste(S.usa, 'g')}"></i></div>`;
+  const figura = (cl = '') => `<div class="tl-fig gr ${cl}">${boneco('g')}</div>`;
   function presente(p, t) {
     if (p.feito) return folha(`${figura('festa')}<h2>Você ganhou ${PREMIO[p.e]}</h2><p>Presente da etapa ${p.e + 1}.</p><button type="button" class="tl-b" data-a="x">Continuar</button>`, t).onclick = e => { if (e.target.dataset.a) fecha() };
     const falta = TRILHA.filter(n => n.e === p.e && n.i < p.i && !passo(n.i).feito); if (falta.length) { const q = falta[0]; return folha(cab('i-presente', 'Um presente para você', `Abre quando você terminar a etapa ${p.e + 1}. Falta ${plural(falta.length, 'bolinha', 'bolinhas')}.`) + `<button type="button" class="tl-b" data-a="x">Ir para a próxima</button>`, t).onclick = e => { if (e.target.dataset.a) fecha().then(() => { centra(q.i, 1); setTimeout(() => abre(q.i), 450) }) } }
     traz(p.e + 1); const f = folha(`<button type="button" class="tl-cx" data-a="abre" aria-label="Abrir o presente">${img('i-presente', 200)}</button><h2>Etapa ${p.e + 1} completa!</h2><p>Toque no presente para abrir.</p>`, t + ' cheia');
-    f.onclick = async e => { const a = (e.target.closest('[data-a]') || { dataset: {} }).dataset.a; if (a === 'abre') { const b = f.querySelector('.tl-cx'); if (b.classList.contains('treme')) return; b.classList.add('treme'); await espera(CALMO ? 100 : 650); if (!b.isConnected) return; S.ok['p' + p.e] = 1; S.usa = Math.max(S.usa, p.e + 1); hojeFoi(); grava(); reg('presente', { e: p.e }); const c = conta(); folha(`${figura('festa g')}<h2>Você ganhou ${PREMIO[p.e]}!</h2><p>${plural(c.clientes, 'cliente', 'clientes')} e ${real(c.total)} até aqui.</p><button type="button" class="tl-b" data-a="segue">Vestir e continuar</button>`, t + ' cheia'); confete(innerWidth / 2, innerHeight * .36, 44) } if (a === 'segue') cumpriu(p.i, conta().total, 'Olha eu!') };
+    f.onclick = async e => { const a = (e.target.closest('[data-a]') || { dataset: {} }).dataset.a; if (a === 'abre') { const b = f.querySelector('.tl-cx'); if (b.classList.contains('treme')) return; b.classList.add('treme'); const [f3] = await Promise.all([traz(Math.max(S.usa, p.e + 1)), espera(CALMO ? 100 : 650)]); if (!b.isConnected) return; S.ok['p' + p.e] = 1; S.usa = Math.max(S.usa, p.e + 1); FIG = f3; vesteAgora(); hojeFoi(); grava(); reg('presente', { e: p.e }); const c = conta(); folha(`${figura('festa g')}<h2>Você ganhou ${PREMIO[p.e]}!</h2><p>${plural(c.clientes, 'cliente', 'clientes')} e ${real(c.total)} até aqui.</p><button type="button" class="tl-b" data-a="segue">Vestir e continuar</button>`, t + ' cheia'); confete(innerWidth / 2, innerHeight * .36, 44) } if (a === 'segue') cumpriu(p.i, conta().total, 'Olha eu!') };
   }
   function final(p, t) {
     const c = conta(); if (!chegou(c)) { const falta = META - Math.round(c.total), q = Math.ceil(falta / (S.plano === 'sta' ? 60 : 75)); return folha(cab('i-fim', `Faltam ${real(falta)}`, `Dá ${plural(q, 'cliente', 'clientes')} de R$ 150.`) + `<button type="button" class="tl-b" data-a="sim">Alguém comprou!</button><button type="button" class="tl-b o" data-a="nao">Chamar alguém</button>`, t).onclick = e => { const a = e.target.dataset.a; if (a === 'sim') anota(p, t); if (a === 'nao') conversa({ ...p, k: 'fala' }, t, 1) } }
-    const n = dias(S.ini, hoje()) + 1, ja = S.ok.fim; if (!ja) { S.ok.fim = 1; S.usa = 4; S.fim = [...S.fim, { d: hoje(), n, v: Math.round(c.total) }].slice(-24); hojeFoi(); grava(); reg('chegou', { n }) }
+    const n = dias(S.ini, hoje()) + 1, ja = S.ok.fim; if (!ja) { S.ok.fim = 1; S.usa = 4; vesteAgora(); S.fim = [...S.fim, { d: hoje(), n, v: Math.round(c.total) }].slice(-24); hojeFoi(); grava(); reg('chegou', { n }) }
     const f = folha(`${figura('festa g')}<h2>${real(c.total)}. Você chegou!</h2><p>Você levou ${plural(n, 'dia', 'dias')} e atendeu ${plural(c.clientes, 'cliente', 'clientes')}. A coroa é sua.</p><button type="button" class="tl-b" data-a="nova">Começar outra volta</button><button type="button" class="tl-l" data-a="x">Ficar olhando a minha trilha</button>`, t + ' cheia'); confete(innerWidth / 2, innerHeight * .34, 60); setTimeout(() => $('#tl-f') && confete(innerWidth / 2, innerHeight * .3, 50), 700);
     f.onclick = async e => { const a = e.target.dataset.a; if (a === 'x') { await fecha(); onde = FIM; pinta() } if (a === 'nova') outraVolta() };
   }
   async function outraVolta() { await fecha(); S = { ...S, volta: S.volta + 1, ini: hoje(), corte: S.cli.length, ok: {} }; grava(); reg('volta', { n: S.volta }); tela() }
 
   /* ---------- quem é você, e de onde veio o dinheiro ---------- */
-  const caras = () => `<div class="tl-cs" role="group" aria-label="Escolha a sua pessoinha">${EUS.map(k => `<button type="button" data-eu="${k}" aria-pressed="${S.eu === k}" aria-label="Pessoinha ${EUS.indexOf(k) + 1}"><img src="${IMG}cara-${k}.webp" width="120" height="120" alt="" draggable="false"></button>`).join('')}</div>`;
   function comeco() {
-    K.topo('#', 'Meus primeiros R$ 1.000'); K.tela(`<div class="tl-ini"><h1>Os seus primeiros R$&nbsp;1.000</h1><p class="lead">Uma trilha, uma bolinha por vez. No fim dela, 14 clientes e R$ 1.000.</p><h2>Quem vai com você?</h2>${caras()}<button type="button" class="tl-b" id="tl-vai">Começar</button><p class="np-aviso">Conta de exemplo, com compras de R$ 150. Não é promessa de ganho.</p></div>`);
-    S.eu = S.eu || 'a'; const m = () => $$('[data-eu]').forEach(b => b.setAttribute('aria-pressed', b.dataset.eu === S.eu)); m(); $$('[data-eu]').forEach(b => b.onclick = () => { S.eu = b.dataset.eu; m() }); $('#tl-vai').onclick = () => { S.ini = hoje(); grava(); reg('comecou'); tela(); setTimeout(() => fala('Vamos?'), 400) };
+    K.topo('#', 'Meus primeiros R$ 1.000'); K.tela(`<div class="tl-ini"><h1>Os seus primeiros R$&nbsp;1.000</h1><p class="lead">Uma trilha, uma bolinha por vez. No fim dela, 14 clientes e R$ 1.000.</p><div class="tl-fig gr g">${S.av ? boneco('g') : `<i style="background-image:url(${IMG}eu-ag.webp)"></i>`}</div><button type="button" class="tl-b" id="tl-vai">${S.av ? 'Começar' : 'Montar a minha pessoinha'}</button>${S.av ? '<button type="button" class="tl-l" id="tl-mu">Mudar a minha pessoinha</button>' : ''}<p class="np-aviso">Conta de exemplo, com compras de R$ 150. Não é promessa de ganho.</p></div>`);
+    const vai = () => { S.ini = S.ini || hoje(); grava(); reg('comecou'); tela(); setTimeout(() => fala('Vamos?'), 400) }; if (S.av) vesteAgora(); $('#tl-vai').onclick = () => S.av ? vai() : monta(vai); const m = $('#tl-mu'); if (m) m.onclick = () => monta(); if (!S.av) monta(vai);
   }
-  function escolhe() { const f = folha(`<h2>Quem vai com você?</h2>${caras()}<button type="button" class="tl-b" data-a="x">Pronto</button>`, 'tl-' + TRILHA[Math.max(0, onde)].e); f.onclick = e => { const b = e.target.closest('[data-eu]'); if (b) { S.eu = b.dataset.eu; grava(); $$('[data-eu]', f).forEach(q => q.setAttribute('aria-pressed', q === b)); pinta(onde); return } if (e.target.dataset.a) fecha() } }
+  /* o montador, em tela cheia: na primeira vez, já abre; depois, é só tocar na pessoinha */
+  async function monta(depois) {
+    const f = folha('<div class="mb-lugar"><div class="mb-espera"><i></i><p>Preparando a sua pessoinha…</p></div></div>', 'cheia monta'), l = f.querySelector('.mb-lugar'), nova = !S.av, fim = async a => { const mudou = JSON.stringify(a) !== JSON.stringify(S.av); S.av = a; if (mudou) { Object.keys(PRE).forEach(k => delete PRE[k]); grava(); reg('pessoinha', { roupa: a.roupa, cab: a.cab }) } const v = vesteAgora(); await Promise.race([v, espera(2500)]); await fecha(); if (depois) depois(); else { cartao(); if (mudou && $('#tl-eu')) { fala('Gostei!'); $('#tl-eu').classList.add('festa'); setTimeout(() => $('#tl-eu') && $('#tl-eu').classList.remove('festa'), 1500) } else if (!$('#tl-eu')) comeco() } };
+    try { const m = await MB(); if (!l.isConnected) return; await m.montador(l, { av: S.av || m.PADRAO, usa: S.usa, inicio: nova ? 'prontas' : 'roupa', titulo: nova ? 'Monte a sua pessoinha' : 'A sua pessoinha', frase: nova ? 'Ela vai com você na trilha.' : '', botao: depois ? 'Começar a trilha' : 'Pronto', fechar: nova ? null : fim, pronto: fim }) }
+    catch (e) { semTres = true; if (!l.isConnected) return; l.innerHTML = `<div class="tl-ini mb-sem"><h1>Quem vai com você?</h1><div class="tl-cs">${[['a', 5, 2], ['b', 3, 0], ['c', 6, 0], ['d', 1, 8], ['e', 9, 0], ['f', 2, 8]].map(([k, p, c]) => `<button type="button" data-p="${p}" data-c="${c}" aria-label="Pessoinha ${k}"><img src="${IMG}cara-${k}.webp" width="120" height="120" alt=""></button>`).join('')}</div></div>`; l.onclick = e2 => { const b = e2.target.closest('[data-p]'); if (b) fim({ pele: +b.dataset.p, cabCor: +b.dataset.c }) } }
+  }
   function extrato() {
     if (andando) return; const c = conta(), L = clientes(), rec = S.cli.map((x, i) => [x, i]).slice(S.corte || 0).reverse(), lin = (t, v) => `<li><span>${t}</span><b>${real(v)}</b></li>`;
     const f = folha(`<h2>${real(c.total)}</h2><p>${plural(S.dias.length, 'dia', 'dias')} na trilha. ${chegou(c) ? 'Você chegou!' : `Faltam ${real(META - Math.round(c.total))}.`}</p><ul class="tl-ex">${lin('Clientes que você atendeu', c.lucro)}${lin('Compras pelo seu link', c.link)}${lin('Pessoas ativas na sua mesa', c.rede)}</ul>${rec.length ? `<h3>Meus clientes</h3><ul class="tl-ex">${rec.slice(0, 20).map(([x, i]) => { const q = L.find(y => y.i === i); return `<li><span>${esc(x.n || 'Sem nome')}<small>${x.d.split('-').reverse().slice(0, 2).join('/')} · ${real(x.v)}${q ? q.falta <= 0 ? ' · hora de repor' : ` · repor em ${plural(q.falta, 'dia', 'dias')}` : ''}</small></span><button type="button" data-x="${i}">Tirar</button></li>` }).join('')}</ul>` : ''}<h3>Meu plano</h3><div class="tl-ch tres" role="group" aria-label="Meu plano">${Object.entries(PL).map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${S.plano === k}">${n}</button>`).join('')}</div><p class="tl-pq">Na compra do mês, os primeiros R$ 100 são em preço cheio e o resto com 50% de desconto (no Starter, 40%). Por isso a primeira venda soma menos.</p>`, 'tl-3');
@@ -210,9 +221,9 @@ if (K) {
   /* ---------- o cartão no Início ---------- */
   function cartao() {
     const a = $('.ds-ini'); if (!a) return; const c = conta(), i = S.ini ? atual() : 0, v = Math.round(c.total), p = passo(i);
-    a.className = 'tl-ini-c ds-ini'; a.innerHTML = `<span class="tl-fig p" aria-hidden="true"><i style="background-image:${veste()}"></i></span><span class="tl-ct"><small>Meus primeiros R$\u00a01.000</small><b>${!S.ini ? 'Comece a sua trilha' : S.ok.fim ? 'Você chegou! Outra volta?' : NOME(p)}</b><i><u style="width:${lim(v / META * 100, 0, 100)}%"></u></i></span><em aria-hidden="true">›</em>`;
+    a.className = 'tl-ini-c ds-ini'; a.innerHTML = `<span class="tl-fig p" aria-hidden="true">${S.av && (FIG || semTres) ? boneco() : img('i-fim', 60)}</span><span class="tl-ct"><small>Meus primeiros R$\u00a01.000</small><b>${!S.ini ? 'Comece a sua trilha' : S.ok.fim ? 'Você chegou! Outra volta?' : NOME(p)}</b><i><u style="width:${lim(v / META * 100, 0, 100)}%"></u></i></span><em aria-hidden="true">›</em>`;
   }
   const abrir = h => { le(); if (h !== 'desafio') history.replaceState(null, '', '#desafio'); tela() };
-  window.KDESAFIO = { abrir, conta, clientes, passo, atual, cartao, TRILHA, QUEM, _teste: (s, a) => { S = { ...VAZIO, ...s }; AUTO = a || null; leu = true }, _s: () => S };
-  try { cartao() } catch (e) { }
+  window.KDESAFIO = { abrir, conta, clientes, passo, atual, cartao, TRILHA, QUEM, _teste: (s, a) => { S = { ...VAZIO, ...s }; AUTO = a || null; leu = true; FIG = null; Object.keys(PRE).forEach(k => delete PRE[k]) }, _s: () => S };
+  try { cartao(); daGaveta() } catch (e) { }
 }
