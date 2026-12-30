@@ -5,7 +5,7 @@
      A resposta sobre saúde nunca sai do aparelho, e o resultado "nao" e "medico" vão como "conversar", sem dizer o motivo.
    - Quem recebe: window.KDEIXA(dados) (na prévia, o próprio aparelho; no site, a função do banco catalogo_contato). */
 export async function teste(el, { as, nome, zap, catalogo, KI = '/img/', dados, deixa, med = () => { } }) {
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), A = (dados || await (await fetch('/portal/trilhas.json')).json())[as], Q = A && A.teste; if (!Q) { location.replace(catalogo); return }
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), A = (dados || await (await fetch('/portal/trilhas.json?v=1')).json())[as], Q = A && A.teste; if (!Q) { location.replace(catalogo); return }
   const R = {}, de = esc(nome), sub = t => esc(t).replace(/\{nome\}/g, de), sub2 = t => t.replace(/\{nome\}/g, nome), foto = i => i ? `<img class="ct-img" src="${KI}${i}" alt="">` : ''; let i = -1;
   const topo = `<header class="ct-h"><img src="${KI}logo-plum.svg" alt="Kaiabí" width="112" height="48"><span>com ${de}</span></header>`, tela = (h, cl = '') => { el.innerHTML = topo + `<main class="ct ${cl}">${h}</main>`; scrollTo(0, 0); const f = el.querySelector('h1'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }) } };
   function capa() { tela(`${foto(Q.img)}<h1>${esc(Q.t)}</h1><p>${esc(Q.s)}</p><button type="button" class="ct-b" id="vai">Começar</button>`, 'capa'); el.querySelector('#vai').onclick = () => { med('comecou'); i = 0; pergunta() } }
